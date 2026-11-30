@@ -3528,7 +3528,7 @@ a:hover > .mp-arrow-link::after { transform: translateX(4px); }
   display: flex;
   flex-direction: column;
   gap: 8px;
-  min-width: 260px;
+  min-width: min(260px, 100%);
 }
 .mp-frag__choices legend { font-weight: 700; font-size: var(--mp-type-md); margin-bottom: 12px; }
 .mp-frag__choice {
@@ -3739,8 +3739,10 @@ a.mp-logo-tile:focus-visible { outline: 2px solid var(--mp-fresh); outline-offse
   .mp-route__card--req { width: 62%; }
   .mp-route__code { display: none; }
   .mp-route__card--label { left: 12%; width: 50%; top: 60%; }
-  .mp-route__card--done { left: 48%; }
-  .mp-route__card--status { left: 48%; }
+  /* These cards do not wrap, so align them to the right edge of the
+     scene: from the left they run off a narrow phone screen. */
+  .mp-route__card--done,
+  .mp-route__card--status { left: auto; right: 0; }
   .mp-ways { grid-template-columns: minmax(0, 1fr); margin-top: -48px; gap: 16px; }
   .mp-feats { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .mp-feat__art { min-height: 240px; }
