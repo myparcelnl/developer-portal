@@ -23,7 +23,7 @@ composer require myparcelnl/sdk:^12.0@beta
 v12 authenticates in one of two ways:
 
 - **An API key.** Most services on this page take the key of your MyParcel account as their first constructor argument. Use this for an integration against your own shop.
-- **MyParcel Connect.** For an integration you publish and other people install. The merchant authorises the shop in their own browser and you never handle their API key. Connect authenticates the e-commerce services only, which today means the order push. See [MyParcel Connect](#myparcel-connect).
+- **MyParcel Connect.** For an integration you publish and other people install. The merchant authorises the shop in their own browser and you never handle their API key. Connect authenticates the e-commerce services only, which today means the order push and the product push. See [MyParcel Connect](#myparcel-connect).
 
 The API key is optional for a factory and for most services. Without one, the SDK reads the `API_KEY` environment variable, and after that the older `API_KEY_NL` and `API_KEY_BE`. A factory without any key throws an `InvalidArgumentException`. A service creates its client at the first request, so the first request throws that exception, not the constructor. `ApiKeyService` and `ShipmentTrackTraceService` have a required API key argument.
 
@@ -530,7 +530,7 @@ your own MyParcel backoffice does the same work with far fewer moving parts: no 
 storage to write, and no token to refresh. Reach for Connect when you do not know, at the time you
 write the code, whose shop it will run against.
 
-Connect authenticates the e-commerce services, which today means the order push in this section.
+Connect authenticates the e-commerce services: the order push in this section, and the product push.
 Every other service on this page still authenticates with an API key, and you cannot use Connect
 for those yet.
 
@@ -625,6 +625,8 @@ use MyParcelNL\Sdk\Services\Connect\ConnectService;
 $connect = new ConnectService($config, $storage);
 ```
 
+To set a proxy, a CA bundle or a timeout of your own, pass a Symfony `HttpClientInterface` as the third argument.
+
 **Your own route** starts the flow. `start()` returns a URL, and you send the browser to it:
 
 ```php
@@ -715,6 +717,8 @@ $response = $api->postWebhookOrder(requestBody: [$order]);
 
 The SDK reads the stored token, refreshes it when it is close to expiry, and signs the request. When MyParcel answers 401, the SDK refreshes the token and sends the request one more time. You do not need to do anything else to authenticate the call.
 
+To set a timeout or a proxy of your own, pass a Symfony `HttpClientInterface` as the fourth argument of `make()`.
+
 You can send up to 50 orders in one request. Send them in one list, such as `array_values($orders)`: an array with the keys 0, 1, 2 and so on. For an empty array, and for an array without the key 0, the generated client sends the request without a body. For an array with a gap in its keys, it sends a JSON object and not a list. The client does not check how many orders the list holds.
 
 Money is expressed in whole micros, so one euro is 1,000,000:
@@ -729,7 +733,7 @@ $price->micros   = 24950000;   // EUR 24.95
 
 #### Read the result of each order
 
-A push that throws no exception can still contain orders that MyParcel refused. MyParcel answers the request with HTTP 202, also when it refuses some of the orders in it. The answer has one item for each order that you sent. An accepted item means that the order is in the queue of MyParcel. MyParcel processes the order later, so the order is not processed yet when you get the answer. A refused item says what is wrong with that order. Read each item, or you miss the orders that MyParcel refused.
+A push that throws no exception can still contain orders that MyParcel refused. MyParcel answers the request with HTTP 202, and the acceptance environment with HTTP 200, also when it refuses some of the orders in it. The answer has one item for each order that you sent. An accepted item means that the order is in the queue of MyParcel. MyParcel processes the order later, so the order is not processed yet when you get the answer. A refused item says what is wrong with that order. Read each item, or you miss the orders that MyParcel refused.
 
 ```php
 use MyParcelNL\Sdk\Services\Ecommerce\PushResultReader;
