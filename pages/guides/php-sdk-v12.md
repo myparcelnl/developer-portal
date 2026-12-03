@@ -697,7 +697,7 @@ cancelled.
 
 ### Push orders
 
-`EcommerceApiFactory::make()` returns the generated e-commerce client for a connected shop. The client signs every call. Do not build the client yourself: a client that you build sends its calls without a signature, and MyParcel answers 401.
+`EcommerceApiFactory::make()` returns the generated e-commerce client for a connected shop. The client signs every secured call. Do not build the client yourself: a client that you build sends its calls without a signature, and MyParcel answers 401.
 
 ```php
 use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\Order;
@@ -733,7 +733,7 @@ $price->micros   = 24950000;   // EUR 24.95
 
 #### Read the result of each order
 
-A push that throws no exception can still contain orders that MyParcel refused. MyParcel answers the request with HTTP 202, and the acceptance environment with HTTP 200, also when it refuses some of the orders in it. The answer has one item for each order that you sent. An accepted item means that the order is in the queue of MyParcel. MyParcel processes the order later, so the order is not processed yet when you get the answer. A refused item says what is wrong with that order. Read each item, or you miss the orders that MyParcel refused.
+A push that throws no exception can still contain orders that MyParcel refused. MyParcel answers the request with a success status, also when it refuses some of the orders in it. The answer has one item for each order that you sent. An accepted item means that the order is in the queue of MyParcel. MyParcel processes the order later, so the order is not processed yet when you get the answer. A refused item says what is wrong with that order. Read each item, or you miss the orders that MyParcel refused.
 
 ```php
 use MyParcelNL\Sdk\Services\Ecommerce\PushResultReader;
@@ -743,10 +743,12 @@ foreach ((new PushResultReader())->read($response) as $result) {
         continue;
     }
 
-    // What MyParcel refused: $result->getStatus(), $result->getTitle() and $result->getDetail().
-    foreach ($result->getErrors() as $error) {
-        // $error['pointer'] is a JSON pointer into the request, such as /body/1 for the second order.
-        // $error['detail'] says what is wrong.
+    $problem = $result->getProblem();
+    // $problem->title is a short summary, and $problem->detail says what is wrong with this order.
+
+    foreach ($problem->errors ?? [] as $error) {
+        // $error->pointer is a JSON pointer into the request, such as /body/1 for the second order.
+        // $error->detail says what is wrong.
     }
 }
 ```
@@ -756,11 +758,7 @@ foreach ((new PushResultReader())->read($response) as $result) {
 | Method | What it returns |
 |--------|-----------------|
 | `isAccepted()` | `true` when MyParcel accepted the order |
-| `getStatus()` | The status of the item, such as `202`, `400` or `500` |
-| `getType()` | The kind of problem, such as `urn:problem:client`. `null` for an accepted order |
-| `getTitle()` | A short summary of the problem. `null` for an accepted order |
-| `getDetail()` | What is wrong with this order. `null` for an accepted order |
-| `getErrors()` | The fields that MyParcel refused, each with a `detail` and a `pointer`. An empty array when there are none |
+| `getProblem()` | The generated model of the problem: `ProblemDetailsClient`, `ProblemDetailsInvalidRequestSyntax` or `ProblemDetailsInternalServerError` from `MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model`. Each has `title` and `detail`. The first two also have `errors`, the fields that MyParcel refused. `null` for an accepted order |
 
 An accepted item carries no order ID. You have no identifier of MyParcel to link to, which is why `sourceId` matters.
 
