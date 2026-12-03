@@ -733,7 +733,7 @@ $price->micros   = 24950000;   // EUR 24.95
 
 #### Read the result of each order
 
-A push that throws no exception can still contain orders that MyParcel refused. MyParcel answers the request with a success status, also when it refuses some of the orders in it. The answer has one item for each order that you sent. An accepted item means that the order is in the queue of MyParcel. MyParcel processes the order later, so the order is not processed yet when you get the answer. A refused item says what is wrong with that order. Read each item, or you miss the orders that MyParcel refused.
+A push that throws no exception can still contain orders that MyParcel did not accept. MyParcel answers the request with a success status, also when it does not accept some of the orders in it. The answer has one item for each order that you sent. An accepted item means that the order is in the queue of MyParcel. MyParcel processes the order later, so the order is not processed yet when you get the answer. Every other item is a problem that says what is wrong with that order. Read each item, or you miss the orders that MyParcel did not accept.
 
 ```php
 use MyParcelNL\Sdk\Services\Ecommerce\PushResultReader;
@@ -758,7 +758,7 @@ foreach ((new PushResultReader())->read($response) as $result) {
 | Method | What it returns |
 |--------|-----------------|
 | `isAccepted()` | `true` when MyParcel accepted the order |
-| `getProblem()` | The generated model of the problem: `ProblemDetailsClient`, `ProblemDetailsInvalidRequestSyntax` or `ProblemDetailsInternalServerError` from `MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model`. Each has `title` and `detail`. The first two also have `errors`, the fields that MyParcel refused. `null` for an accepted order |
+| `getProblem()` | The generated model of the problem: `ProblemDetailsClient`, `ProblemDetailsInvalidRequestSyntax` or `ProblemDetailsInternalServerError` from `MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model`. Each has `title` and `detail`. The first two also have `errors`, one for each field that is wrong. `null` for an accepted order |
 
 An accepted item carries no order ID. You have no identifier of MyParcel to link to, which is why `sourceId` matters.
 
@@ -796,7 +796,9 @@ A push can also fail in these ways:
 | What happened | What the SDK throws |
 |---------------|---------------------|
 | The shop is not connected, or MyParcel no longer has the connection. | A `ConnectException`. See [Errors](#errors). |
-| MyParcel refused the whole request. | A generated exception from `MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception`, such as `PostWebhookOrderBadRequestException` for a 400. |
+| The order cannot be encoded as JSON, such as a text with invalid UTF-8. | A Symfony `NotEncodableValueException` or the `ValidationException`. No request goes out. |
+| MyParcel answered with an error for the whole request, or with a status or a content type that the spec does not name, such as an HTML error page of a proxy. | An exception that implements `MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\ApiException`, such as `PostWebhookOrderBadRequestException` for a 400 or `BadResponseException` for the HTML page. |
+| MyParcel answered with a body that is not valid JSON. | A Symfony `NotEncodableValueException` or a `Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException`. |
 | The request did not reach MyParcel, or it timed out. | A Symfony `TransportExceptionInterface`. |
 
 ### Receiving commands
