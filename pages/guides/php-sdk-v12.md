@@ -23,7 +23,7 @@ composer require myparcelnl/sdk:^12.0@beta
 v12 authenticates in one of two ways:
 
 - **An API key.** Most services on this page take the key of your MyParcel account as their first constructor argument. Use this for an integration against your own shop.
-- **MyParcel Connect.** For an integration you publish and other people install. The merchant authorises the shop in their own browser and you never handle their API key. Connect authenticates the e-commerce services only, which today means the order push. See [MyParcel Connect](#myparcel-connect).
+- **MyParcel Connect.** For an integration you publish and other people install. The merchant authorises the shop in their own browser and you never handle their API key. Connect authenticates the e-commerce services only, which today means the order push and the product push. See [MyParcel Connect](#myparcel-connect).
 
 The API key is optional for a factory and for most services. Without one, the SDK reads the `API_KEY` environment variable, and after that the older `API_KEY_NL` and `API_KEY_BE`. A factory without any key throws an `InvalidArgumentException`. A service creates its client at the first request, so the first request throws that exception, not the constructor. `ApiKeyService` and `ShipmentTrackTraceService` have a required API key argument.
 
@@ -530,7 +530,7 @@ your own MyParcel backoffice does the same work with far fewer moving parts: no 
 storage to write, and no token to refresh. Reach for Connect when you do not know, at the time you
 write the code, whose shop it will run against.
 
-Connect authenticates the e-commerce services, which today means the order push in this section.
+Connect authenticates the e-commerce services: the order push in this section, and the product push.
 Every other service on this page still authenticates with an API key, and you cannot use Connect
 for those yet.
 
@@ -625,6 +625,8 @@ use MyParcelNL\Sdk\Services\Connect\ConnectService;
 $connect = new ConnectService($config, $storage);
 ```
 
+To set a proxy, a CA bundle or a timeout of your own, pass a Symfony `HttpClientInterface` as the third argument.
+
 **Your own route** starts the flow. `start()` returns a URL, and you send the browser to it:
 
 ```php
@@ -695,53 +697,109 @@ cancelled.
 
 ### Push orders
 
-`EcommerceApiFactory::make()` returns the generated e-commerce client with the signing middleware already on it. Use it rather than constructing the client yourself, which would send every call unsigned:
+`EcommerceApiFactory::make()` returns the generated e-commerce client for a connected shop. The client signs every secured call. Do not build the client yourself: a client that you build sends its calls without a signature, and MyParcel answers 401.
 
 ```php
-use MyParcelNL\Sdk\Client\Generated\EcommerceApi\Model\Order;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\Order;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\OrderStatus;
 use MyParcelNL\Sdk\Services\Ecommerce\EcommerceApiFactory;
 
-$order = new Order([
-    'ordered_at' => new DateTime('now'),
-    'source_id'  => 'ORDER-2026-01042',
-    'status'     => Order::STATUS_OPEN,
-]);
+$order            = new Order();
+$order->orderedAt = new DateTimeImmutable('now');
+$order->sourceId  = 'ORDER-2026-01042';
+$order->status    = OrderStatus::Open;
 
-$problems = $order->listInvalidProperties();   // [] when the order matches the API's own limits
-
-$api     = EcommerceApiFactory::make($connect);
-$results = $api->webhookOrdersPost([$order]);
+$api      = EcommerceApiFactory::make($connect);
+$response = $api->postWebhookOrder(requestBody: [$order]);
 ```
 
-`ordered_at`, `source_id` and `status` are required. The status is `Order::STATUS_OPEN` or `Order::STATUS_CANCELED`. The API refuses the whole request with HTTP 400 when one order has no status. Send the ID the order has in your shop as `source_id`, so you can recognise it later.
+`orderedAt`, `sourceId` and `status` are required. The status is `OrderStatus::Open` or `OrderStatus::Canceled`. For an order without one of them, the client throws a `ValidationException` and sends nothing. Send the ID that the order has in your shop as `sourceId`, so that you can recognize the order later.
 
-To update an order, push it again with the same `source_id`. For example, when the merchant cancels the order in the shop:
+The SDK reads the stored token, refreshes it when it is close to expiry, and signs the request. When MyParcel answers 401, the SDK refreshes the token and sends the request one more time. You do not need to do anything else to authenticate the call.
 
-```php
-$order->setStatus(Order::STATUS_CANCELED);
+To set a timeout or a proxy of your own, pass a Symfony `HttpClientInterface` as the fourth argument of `make()`.
 
-$results = $api->webhookOrdersPost([$order]);
-```
-
-MyParcel accepts the update, but does not act on it yet.
-
-From there the SDK reads the stored token, refreshes it when it is close to expiry, and signs the request. Nothing else is needed to authenticate the call.
-
-Three things about the request and its answer:
-
-- **Up to 50 orders per request.** Send them in one array.
-- **The answer is per order.** Some orders can be accepted while others are refused in the same response, so read every item rather than only the status code. A refused item names the field that was wrong.
-- **An accepted item carries no order ID.** There is no identifier to link to, which is why `source_id` matters.
+You can send up to 50 orders in one request. The client sends the orders as a JSON list, whatever the keys of the array. For an empty array, it sends the request without a body. The client does not check how many orders the array holds.
 
 Money is expressed in whole micros, so one euro is 1,000,000:
 
 ```php
-use MyParcelNL\Sdk\Client\Generated\EcommerceApi\Model\Money;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\Money;
 
-new Money(['currency' => 'EUR', 'micros' => 24950000]);   // EUR 24.95
+$price           = new Money();
+$price->currency = 'EUR';
+$price->micros   = 24950000;   // EUR 24.95
 ```
 
-`listInvalidProperties()` is on every generated model, and it names what is wrong with the order before you spend a request on it.
+#### Read the result of each order
+
+A push that throws no exception can still contain orders that MyParcel did not accept. MyParcel answers the request with a success status, also when it does not accept some of the orders in it. The answer has one item for each order that you sent. An accepted item means that the order is in the queue of MyParcel. MyParcel processes the order later, so the order is not processed yet when you get the answer. Every other item is a problem that says what is wrong with that order. Read each item, or you miss the orders that MyParcel did not accept.
+
+```php
+use MyParcelNL\Sdk\Services\Ecommerce\PushResultReader;
+
+foreach ((new PushResultReader())->read($response) as $result) {
+    if ($result->isAccepted()) {
+        continue;
+    }
+
+    $problem = $result->getProblem();
+    // $problem->title is a short summary, and $problem->detail says what is wrong with this order.
+
+    foreach ($problem->errors ?? [] as $error) {
+        // $error->pointer is a JSON pointer into the request, such as /body/1 for the second order.
+        // $error->detail says what is wrong.
+    }
+}
+```
+
+`PushResultReader::read()` returns one `PushResult` for each item of the answer:
+
+| Method | What it returns |
+|--------|-----------------|
+| `isAccepted()` | `true` when MyParcel accepted the order |
+| `getProblem()` | The generated model of the problem: `ProblemDetailsClient`, `ProblemDetailsInvalidRequestSyntax` or `ProblemDetailsInternalServerError` from `MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model`. Each has `title` and `detail`. The first two also have `errors`, one for each field that is wrong. `null` for an accepted order |
+
+An accepted item carries no order ID. You have no identifier of MyParcel to link to, which is why `sourceId` matters.
+
+#### Update an order
+
+To update an order, push it again with the same `sourceId`. For example, when the merchant cancels the order in the shop:
+
+```php
+$order->status = OrderStatus::Canceled;
+
+$response = $api->postWebhookOrder(requestBody: [$order]);
+```
+
+MyParcel accepts the update, but does not act on it yet.
+
+#### When a push fails
+
+The client checks an order against the API specification before it sends the order. For an order that does not match, the client throws a `ValidationException`, and no request goes out:
+
+```php
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\Normalizer\ValidationException;
+
+try {
+    $response = $api->postWebhookOrder(requestBody: [$order]);
+} catch (ValidationException $exception) {
+    foreach ($exception->getViolationList() as $violation) {
+        // $violation->getPropertyPath() names the field, such as [status].
+        // $violation->getMessage() says what is wrong.
+    }
+}
+```
+
+A push can also fail in these ways:
+
+| What happened | What the SDK throws |
+|---------------|---------------------|
+| The shop is not connected, or MyParcel no longer has the connection. | A `ConnectException`. See [Errors](#errors). |
+| The order cannot be encoded as JSON, such as a text with invalid UTF-8. | A Symfony `NotEncodableValueException` or the `ValidationException`. No request goes out. |
+| MyParcel answered with an error for the whole request, or with a status or a content type that the spec does not name, such as an HTML error page of a proxy. | An exception that implements `MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\ApiException`, such as `PostWebhookOrderBadRequestException` for a 400 or `BadResponseException` for the HTML page. |
+| MyParcel answered with a body that is not valid JSON. | A Symfony `NotEncodableValueException` or a `Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException`. |
+| The request did not reach MyParcel, or it timed out. | A Symfony `TransportExceptionInterface`. |
 
 ### Receiving commands
 
