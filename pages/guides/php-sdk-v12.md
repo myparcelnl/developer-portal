@@ -719,7 +719,7 @@ The SDK reads the stored token, refreshes it when it is close to expiry, and sig
 
 To set a timeout or a proxy of your own, pass a Symfony `HttpClientInterface` as the fourth argument of `make()`.
 
-You can send up to 50 orders in one request. Send them in one list, such as `array_values($orders)`: an array with the keys 0, 1, 2 and so on. For an empty array, and for an array without the key 0, the generated client sends the request without a body. For an array with a gap in its keys, it sends a JSON object and not a list. The client does not check how many orders the list holds.
+You can send up to 50 orders in one request. The client sends the orders as a JSON list, whatever the keys of the array. For an empty array, it sends the request without a body. The client does not check how many orders the array holds.
 
 Money is expressed in whole micros, so one euro is 1,000,000:
 
