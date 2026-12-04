@@ -548,6 +548,47 @@ Wat er gebeurt met het adres dat je teruggeeft:
 
 Deze filter is beschikbaar in plugin-versies die na 6.10.3 zijn uitgebracht.
 
+### De delivery options aanpassen als een order wordt geplaatst
+Sommige shops bepalen het pakkettype met eigen code, bijvoorbeeld op basis van de verzendmethode die de klant koos. Met de filter `mpwc_checkout_place_order_delivery_options` pas je de delivery options van een nieuwe order aan, voordat de plugin ze bij de order opslaat.
+
+De filter draait als de klant de order plaatst, in de klassieke checkout en in het Checkout-blok van WooCommerce. De filter draait niet als de plugin de order later leest. Een pakkettype dat je op de order-detailpagina wijzigt, blijft staan.
+
+Dit voorbeeld geeft elke order met de verzendmethode `flat_rate` het pakkettype `mailbox`, behalve als de klant een afhaalpunt koos:
+
+```php
+add_filter('mpwc_checkout_place_order_delivery_options', function (array $deliveryOptions, WC_Order $order) {
+    if ('pickup' === ($deliveryOptions['deliveryType'] ?? null)) {
+        return $deliveryOptions;
+    }
+
+    foreach ($order->get_shipping_methods() as $shippingLine) {
+        if ('flat_rate' === $shippingLine->get_method_id()) {
+            $deliveryOptions['packageType'] = 'mailbox';
+        }
+    }
+
+    return $deliveryOptions;
+}, 10, 2);
+```
+
+De filter krijgt deze argumenten:
+
+| Argument | Wat erin zit |
+| --- | --- |
+| `$deliveryOptions` | De delivery options die de checkout meestuurde, als array. Erin zit wat de delivery options widget teruggeeft in de `event.detail` van `myparcel_updated_delivery_options`, zie [Delivery Options](../../platforms/delivery-options.md). Zo is `carrier` een naam in kleine letters, zoals `postnl`. De array is leeg als de checkout geen delivery options meestuurde, bijvoorbeeld omdat de checkout ze niet toont. |
+| `$order` | De `WC_Order` die de klant plaatst. Lees hieruit de verzendmethode die de klant koos met `$order->get_shipping_methods()`. Om dit argument te krijgen, registreer je de filter met `2` toegestane argumenten. |
+
+Wat er gebeurt met de delivery options die je teruggeeft:
+
+- **Pakkettype:** zet `packageType` op een waarde uit de kolom *Naam* van de [package types in de PHP SDK-guide](../guides/php-sdk.md#package-types), zoals `mailbox`. Als de plugin de naam niet kent, krijgt de order het pakkettype `package`.
+- **Afhaalpunt:** als de klant een afhaalpunt koos, is `deliveryType` gelijk aan `pickup`. Niet elk pakkettype kan naar een afhaalpunt. Controleer `deliveryType` voordat je het pakkettype wijzigt, zoals het voorbeeld doet.
+- **Checkout:** de filter verandert niet wat de checkout toont. Gebruik `mpwc_checkout_show_delivery_options` om de delivery options te verbergen.
+- **Lege array:** als je een lege array teruggeeft, gebruikt de plugin de delivery options uit de checkout niet voor de order.
+- **Geen array teruggegeven:** als je filter geen array teruggeeft, slaat de plugin de delivery options zonder jouw wijzigingen op en schrijft ze een waarschuwing in de log.
+- **Meer dan één call:** de filter kan vaker draaien voor dezelfde order. Geef bij dezelfde invoer hetzelfde resultaat terug, en sla geen data op en stuur geen requests vanuit de filter.
+
+Deze filter is beschikbaar in plugin-versies die na 6.13.4 zijn uitgebracht.
+
 ### Alle filters
 
 | Filter | Wat hij aanpast | Standaardwaarde | Extra argumenten |
@@ -556,6 +597,7 @@ Deze filter is beschikbaar in plugin-versies die na 6.10.3 zijn uitgebracht.
 | `mpwc_checkout_show_delivery_options` | Of de checkout de delivery options toont. De filter draait alleen als *Bezorgopties tonen* aan staat. | `true` als de cart een product heeft dat niet virtueel is en niet op backorder staat. Met *Bezorgopties tonen voor backorders* aan telt een product op backorder ook mee. | geen |
 | `mpwc_checkout_delivery_options_position` | De WooCommerce hook waarbij de klassieke checkout de delivery options toont. | De instelling *Positie in checkout* | geen |
 | `mpwc_checkout_order_delivery_options` | De delivery options van een order, als de plugin de order leest. | De opgeslagen delivery options van de order | `$order` (`WC_Order`) |
+| `mpwc_checkout_place_order_delivery_options` | De delivery options van een nieuwe order, voordat de plugin ze opslaat. Zie [De delivery options aanpassen als een order wordt geplaatst](#de-delivery-options-aanpassen-als-een-order-wordt-geplaatst). | De delivery options die de checkout meestuurde | `$order` (`WC_Order`) |
 | `mpwc_checkout_separate_address_fields_priority` | De priority waarmee de plugin de velden voor straat, huisnummer en toevoeging toevoegt aan de klassieke checkout. | `10` | geen |
 | `mpwc_checkout_tax_fields_priority` | De priority waarmee de plugin de EORI- en BTW-nummervelden toevoegt aan de klassieke checkout. | `10` | geen |
 | `mpwc_checkout_field_street_class` | De CSS-classes van het straatveld. | `['form-row-third', 'first']` | geen |
