@@ -548,6 +548,47 @@ Ce qui se passe avec l'adresse que vous renvoyez :
 
 Ce filtre est disponible dans les versions du plugin publiées après la 6.10.3.
 
+### Modifier les delivery options quand une commande est passée
+Certaines boutiques déterminent le type de colis avec leur propre code, par exemple à partir de la méthode d'expédition choisie par le client. Le filtre `mpwc_checkout_place_order_delivery_options` vous permet de modifier les delivery options d'une nouvelle commande avant que le plugin les enregistre dans la commande.
+
+Le filtre s'exécute quand le client passe la commande, dans le checkout classique et dans le bloc Checkout de WooCommerce. Il ne s'exécute pas quand le plugin lit la commande plus tard. Un type de colis que vous modifiez sur la page détail de commande reste en place.
+
+Cet exemple donne le type de colis `mailbox` à chaque commande avec la méthode d'expédition `flat_rate`, sauf si le client a choisi un point relais :
+
+```php
+add_filter('mpwc_checkout_place_order_delivery_options', function (array $deliveryOptions, WC_Order $order) {
+    if ('pickup' === ($deliveryOptions['deliveryType'] ?? null)) {
+        return $deliveryOptions;
+    }
+
+    foreach ($order->get_shipping_methods() as $shippingLine) {
+        if ('flat_rate' === $shippingLine->get_method_id()) {
+            $deliveryOptions['packageType'] = 'mailbox';
+        }
+    }
+
+    return $deliveryOptions;
+}, 10, 2);
+```
+
+Le filtre reçoit ces arguments :
+
+| Argument | Ce qu'il contient |
+| --- | --- |
+| `$deliveryOptions` | Les delivery options envoyées par le checkout, sous forme d'array. Il contient ce que le widget delivery options renvoie dans l'`event.detail` de `myparcel_updated_delivery_options`, voir [Delivery Options](delivery-options.md). Par exemple, `carrier` est un nom en minuscules, comme `postnl`. L'array est vide quand le checkout n'a envoyé aucune delivery option, par exemple parce que le checkout ne les affiche pas. |
+| `$order` | Le `WC_Order` que le client passe. Lisez-y la méthode d'expédition choisie par le client avec `$order->get_shipping_methods()`. Pour obtenir cet argument, enregistrez le filtre avec `2` arguments acceptés. |
+
+Ce qui se passe avec les delivery options que vous renvoyez :
+
+- **Type de colis :** donnez à `packageType` une valeur de la colonne *Name* des [package types du guide PHP SDK](../guides/php-sdk.md#package-types), comme `mailbox`. Quand le plugin ne connaît pas le nom, la commande reçoit le type de colis `package`.
+- **Point relais :** quand le client a choisi un point relais, `deliveryType` vaut `pickup`. Tous les types de colis ne peuvent pas aller à un point relais. Vérifiez `deliveryType` avant de modifier le type de colis, comme le fait l'exemple.
+- **Checkout :** le filtre ne change pas ce que le checkout affiche. Pour masquer les delivery options, utilisez `mpwc_checkout_show_delivery_options`.
+- **Array vide :** quand vous renvoyez un array vide, le plugin n'utilise pas les delivery options du checkout pour la commande.
+- **Aucun array renvoyé :** quand votre filtre ne renvoie pas d'array, le plugin enregistre les delivery options sans vos modifications et enregistre un avertissement dans les logs.
+- **Plusieurs appels :** le filtre peut s'exécuter plusieurs fois pour la même commande. Renvoyez le même résultat pour les mêmes données, n'enregistrez pas de données et n'envoyez pas de requêtes depuis le filtre.
+
+Ce filtre est disponible dans les versions du plugin publiées après la 6.13.4.
+
 ### Tous les filtres
 
 | Filtre | Ce qu'il modifie | Valeur par défaut | Arguments supplémentaires |
@@ -556,6 +597,7 @@ Ce filtre est disponible dans les versions du plugin publiées après la 6.10.3.
 | `mpwc_checkout_show_delivery_options` | Si le checkout affiche les delivery options. Le filtre s'exécute uniquement quand *Afficher les options de livraison* est activé. | `true` quand le panier contient un produit qui n'est ni virtuel ni en rupture de stock. Avec *Afficher les options de livraison pour les commandes en attente* activé, un produit en rupture de stock compte aussi. | aucun |
 | `mpwc_checkout_delivery_options_position` | Le hook WooCommerce où le checkout classique affiche les delivery options. | Le réglage *Position dans la commande* | aucun |
 | `mpwc_checkout_order_delivery_options` | Les delivery options d'une commande, quand le plugin lit la commande. | Les delivery options enregistrées de la commande | `$order` (`WC_Order`) |
+| `mpwc_checkout_place_order_delivery_options` | Les delivery options d'une nouvelle commande, avant que le plugin les enregistre. Voir [Modifier les delivery options quand une commande est passée](#modifier-les-delivery-options-quand-une-commande-est-passe). | Les delivery options envoyées par le checkout | `$order` (`WC_Order`) |
 | `mpwc_checkout_separate_address_fields_priority` | La priorité avec laquelle le plugin ajoute les champs rue, numéro de maison et complément au checkout classique. | `10` | aucun |
 | `mpwc_checkout_tax_fields_priority` | La priorité avec laquelle le plugin ajoute les champs de numéro EORI et de TVA au checkout classique. | `10` | aucun |
 | `mpwc_checkout_field_street_class` | Les classes CSS du champ rue. | `['form-row-third', 'first']` | aucun |
