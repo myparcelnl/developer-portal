@@ -548,6 +548,47 @@ What happens with the address you return:
 
 This filter is available in plugin versions released after 6.10.3.
 
+### Change the delivery options when an order is placed
+Some shops decide the package type with their own code, for example from the shipping method that the customer chose. The filter `mpwc_checkout_place_order_delivery_options` lets you change the delivery options of a new order before the plugin saves them to the order.
+
+The filter runs when the customer places the order, in the classic checkout and in the Checkout block of WooCommerce. It does not run when the plugin reads the order later. A package type that you change on the order detail page stays.
+
+This example gives each order with the shipping method `flat_rate` the package type `mailbox`, unless the customer chose a pickup point:
+
+```php
+add_filter('mpwc_checkout_place_order_delivery_options', function (array $deliveryOptions, WC_Order $order) {
+    if ('pickup' === ($deliveryOptions['deliveryType'] ?? null)) {
+        return $deliveryOptions;
+    }
+
+    foreach ($order->get_shipping_methods() as $shippingLine) {
+        if ('flat_rate' === $shippingLine->get_method_id()) {
+            $deliveryOptions['packageType'] = 'mailbox';
+        }
+    }
+
+    return $deliveryOptions;
+}, 10, 2);
+```
+
+The filter gets these arguments:
+
+| Argument | What it holds |
+| --- | --- |
+| `$deliveryOptions` | The delivery options that the checkout sent, as an array. It holds what the delivery options widget returns in the `event.detail` of `myparcel_updated_delivery_options`, see [Delivery Options](delivery-options.md). For example, `carrier` is a name in lower case, such as `postnl`. The array is empty when the checkout sent no delivery options, for example because the checkout does not show them. |
+| `$order` | The `WC_Order` that the customer places. Read the shipping method that the customer chose from it with `$order->get_shipping_methods()`. To get this argument, register the filter with `2` accepted arguments. |
+
+What happens with the delivery options you return:
+
+- **Package type:** set `packageType` to a value from the *Name* column of the [package types in the PHP SDK guide](../guides/php-sdk.md#package-types), such as `mailbox`. When the plugin does not know the name, the order gets the package type `package`.
+- **Pickup point:** when the customer chose a pickup point, `deliveryType` is `pickup`. Not each package type can go to a pickup point. Check `deliveryType` before you change the package type, as the example does.
+- **Checkout:** the filter does not change what the checkout shows. To hide the delivery options, use `mpwc_checkout_show_delivery_options`.
+- **Empty array:** when you return an empty array, the plugin does not use the delivery options from the checkout for the order.
+- **No array returned:** when your filter does not return an array, the plugin saves the delivery options without your changes and logs a warning.
+- **More than one call:** the filter can run more than once for the same order. Return the same result for the same input, and do not save data or send requests from the filter.
+
+This filter is available in plugin versions released after 6.13.4.
+
 ### All filters
 
 | Filter | What it changes | Default value | Extra arguments |
@@ -556,6 +597,7 @@ This filter is available in plugin versions released after 6.10.3.
 | `mpwc_checkout_show_delivery_options` | Whether the checkout shows the delivery options. The filter runs only when *Show delivery options* is on. | `true` when the cart has a product that is not virtual and not on backorder. With *Show delivery options for backorders* on, a product on backorder counts too. | none |
 | `mpwc_checkout_delivery_options_position` | The WooCommerce hook at which the classic checkout shows the delivery options. | The *Position in checkout* setting | none |
 | `mpwc_checkout_order_delivery_options` | The delivery options of an order, when the plugin reads the order. | The saved delivery options of the order | `$order` (`WC_Order`) |
+| `mpwc_checkout_place_order_delivery_options` | The delivery options of a new order, before the plugin saves them. See [Change the delivery options when an order is placed](#change-the-delivery-options-when-an-order-is-placed). | The delivery options that the checkout sent | `$order` (`WC_Order`) |
 | `mpwc_checkout_separate_address_fields_priority` | The priority at which the plugin adds the street, house number and suffix fields to the classic checkout. | `10` | none |
 | `mpwc_checkout_tax_fields_priority` | The priority at which the plugin adds the EORI and VAT number fields to the classic checkout. | `10` | none |
 | `mpwc_checkout_field_street_class` | The CSS classes of the street field. | `['form-row-third', 'first']` | none |
