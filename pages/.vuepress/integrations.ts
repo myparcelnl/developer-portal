@@ -552,6 +552,15 @@ export const integrationGroups: IntegrationGroup[] = [
         links: [extDocs('https://orderpanda.nl/integratie-myparcel/'), site('https://orderpanda.nl/')],
       },
       {
+        name: 'OrderSyncer',
+        logo: 'ordersyncer.svg',
+        markets: NLBE,
+        links: [
+          extDocs('https://docs.ordersyncer.nl/artikelen/myparcel-koppelen'),
+          site('https://ordersyncer.nl/koppelingen/myparcel'),
+        ],
+      },
+      {
         name: 'Brincr',
         logo: 'brincr.png',
         markets: NLBE,
