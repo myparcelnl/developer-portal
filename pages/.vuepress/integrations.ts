@@ -458,6 +458,15 @@ export const integrationGroups: IntegrationGroup[] = [
         ],
       },
       {
+        name: 'ChannelChain',
+        logo: 'channelchain.svg',
+        markets: NLBE,
+        links: [
+          extDocs('https://channelchain.eu/help/myparcel-koppelen'),
+          site('https://channelchain.eu/'),
+        ],
+      },
+      {
         name: 'ProductFlow',
         logo: 'productflow.png',
         markets: NLBE,
