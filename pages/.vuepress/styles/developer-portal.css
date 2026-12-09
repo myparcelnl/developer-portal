@@ -3068,12 +3068,39 @@ a:hover > .mp-arrow-link::after { transform: translateX(4px); }
   animation: mp-hx-fade 0.7s 0.6s var(--mp-ease) both;
 }
 .mp-hx__status:hover { color: var(--mp-text); }
+/* MCP announcement under the API status. Deep ink on Goldfish: white on that
+   orange does not reach readable contrast. */
 .mp-hx__mcp {
   display: flex;
   width: fit-content;
-  margin-top: 12px;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  margin-top: 16px;
+  padding: 5px 16px 5px 5px;
+  border-radius: var(--mp-radius-pill);
+  background: var(--mp-card);
+  box-shadow: var(--mp-shadow-soft);
+  font-size: var(--mp-type-sm);
+  font-weight: 600;
+  color: var(--mp-text);
   animation: mp-hx-fade 0.7s 0.65s var(--mp-ease) both;
+  transition: box-shadow 0.2s, transform 0.2s var(--mp-ease);
 }
+.mp-hx__mcp:hover { color: var(--mp-text); box-shadow: var(--mp-shadow-lift); transform: translateY(-1px); }
+.mp-hx__mcp-label {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: var(--mp-radius-pill);
+  background: var(--mp-goldfish);
+  color: var(--mp-deep);
+  font-size: var(--mp-type-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.mp-hx__mcp-arrow { color: var(--mp-text-orange); transition: transform 0.18s var(--mp-ease); }
+.mp-hx__mcp:hover .mp-hx__mcp-arrow { transform: translateX(4px); }
 .mp-hx__status-dot {
   width: 9px;
   height: 9px;
@@ -3368,6 +3395,139 @@ a:hover > .mp-arrow-link::after { transform: translateX(4px); }
 }
 .mp-way > p { font-size: var(--mp-type-md); line-height: 1.55; color: var(--mp-text-body); max-width: 44ch; }
 .mp-way .mp-checks { margin: 8px 0 12px; }
+
+/* ---- MCP: a Mint panel under the two ways in, like Help --------- */
+
+.mp-mcp {
+  max-width: var(--mp-page-max);
+  margin: 0 auto;
+  padding: clamp(48px, 6vw, 72px) var(--mp-gutter) 0;
+  scroll-margin-top: calc(var(--mp-nav-height) + 16px);
+}
+.mp-mcp__panel {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  padding: clamp(32px, 5vw, 64px);
+  border-radius: 28px;
+  background: var(--mp-panel);
+  color: var(--mp-text);
+}
+/* A soft Goldfish glow behind the diagram */
+.mp-mcp__panel::before {
+  content: "";
+  position: absolute;
+  right: -12%;
+  top: -30%;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 140 0 / 14%), transparent);
+  pointer-events: none;
+}
+
+.mp-mcp__text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.mp-mcp__badge {
+  padding: 5px 12px;
+  border-radius: var(--mp-radius-pill);
+  background: var(--mp-goldfish);
+  color: var(--mp-deep);
+  font-size: var(--mp-type-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.mp-mcp__text > p { max-width: 48ch; font-size: var(--mp-type-md); line-height: 1.55; color: var(--mp-text-body); }
+.mp-mcp__go { margin-top: 8px; min-height: 48px; transition: background 0.15s, transform 0.18s var(--mp-ease); }
+.mp-mcp__go:hover { opacity: 1; background: #ff9b24; }
+.mp-mcp__go:active { transform: scale(0.97); }
+.mp-mcp__go-arrow { transition: transform 0.18s var(--mp-ease); }
+.mp-mcp__go:hover .mp-mcp__go-arrow { transform: translateX(4px); }
+
+/* The diagram: assistant, MCP server, account, joined by wires with a pulse */
+.mp-mcp__art {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  max-width: 380px;
+  width: 100%;
+  justify-self: center;
+}
+.mp-mcp__node {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px 14px 14px;
+  border-radius: 16px;
+  background: var(--mp-card);
+  border: 1px solid var(--mp-border-soft);
+  box-shadow: var(--mp-shadow-soft);
+  font-size: var(--mp-type-sm);
+  font-weight: 700;
+  color: var(--mp-text);
+}
+.mp-mcp__node code {
+  margin-left: auto;
+  padding: 0;
+  background: none;
+  font-size: var(--mp-type-xs);
+  font-weight: 400;
+  color: var(--mp-text-accent);
+}
+.mp-mcp__node--server {
+  border-color: var(--mp-goldfish);
+  box-shadow: 0 0 0 6px rgb(255 140 0 / 12%), var(--mp-shadow-soft);
+}
+.mp-mcp__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--mp-fresh);
+  color: #ffffff;
+}
+.mp-mcp__node--server .mp-mcp__icon { background: var(--mp-goldfish); color: var(--mp-deep); }
+.mp-mcp__icon--brand { background: var(--mp-mint); }
+[data-theme="dark"] .mp-mcp__icon--brand { background: #ffffff; }
+.mp-mcp__wire {
+  position: relative;
+  align-self: flex-start;
+  margin-left: 35px;
+  width: 2px;
+  height: 36px;
+  background: repeating-linear-gradient(to bottom, var(--mp-track) 0 4px, transparent 4px 8px);
+}
+.mp-mcp__pulse {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--mp-goldfish);
+  box-shadow: 0 0 10px 2px rgb(255 140 0 / 50%);
+  animation: mp-mcp-pulse 2.4s var(--mp-ease) infinite;
+}
+.mp-mcp__pulse--late { animation-delay: 1.2s; }
+@keyframes mp-mcp-pulse {
+  0%   { top: 0; opacity: 0; }
+  15%  { opacity: 1; }
+  50%  { top: calc(100% - 8px); opacity: 1; }
+  60%, 100% { top: calc(100% - 8px); opacity: 0; }
+}
 
 /* ---- Features: a 2x2 grid of Mint panels ------------------------ */
 
@@ -3731,6 +3891,8 @@ a.mp-logo-tile:focus-visible { outline: 2px solid var(--mp-fresh); outline-offse
   .mp-route { max-width: 640px; width: 100%; margin: 0 auto; }
   .mp-apis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mp-net { grid-template-columns: minmax(0, 1fr); }
+  .mp-mcp__panel { grid-template-columns: minmax(0, 1fr); }
+  .mp-mcp__art { justify-self: start; }
 }
 
 @media (max-width: 720px) {
@@ -3759,6 +3921,7 @@ a.mp-logo-tile:focus-visible { outline: 2px solid var(--mp-fresh); outline-offse
   .mp-hx__actions,
   .mp-hx__status,
   .mp-hx__mcp,
+  .mp-mcp__pulse,
   .mp-route,
   .mp-route__box,
   .mp-float--a,

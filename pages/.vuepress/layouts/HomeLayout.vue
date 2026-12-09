@@ -309,7 +309,11 @@ const sdkCount = docsSidebar.find((g) => g.label === 'SDKs')?.items.length ?? 0;
             <span v-show="statusTone === 'loading'" data-i18n="API status">API status</span>
             <span v-show="statusTone !== 'loading'">{{ status?.description }}</span>
           </a>
-          <a class="mp-hx__mcp mp-arrow-link" href="https://mcp.myparcel.ai/beta"><span data-i18n="Connect your AI assistant with the MCP beta">Connect your AI assistant with the MCP beta</span></a>
+          <a class="mp-hx__mcp" href="#mp-mcp">
+            <span class="mp-hx__mcp-label" data-i18n="MCP beta">MCP beta</span>
+            <span data-i18n="Connect your AI assistant to MyParcel">Connect your AI assistant to MyParcel</span>
+            <span class="mp-hx__mcp-arrow" aria-hidden="true">→</span>
+          </a>
         </div>
 
         <div class="mp-route">
@@ -442,6 +446,51 @@ const sdkCount = docsSidebar.find((g) => g.label === 'SDKs')?.items.length ?? 0;
         </ul>
         <a class="mp-arrow-link" href="/api/"><span data-i18n="Open the API reference">Open the API reference</span></a>
       </article>
+    </section>
+
+    <!-- ============================================================
+         MCP: connect an AI assistant, on a deep green panel
+    ============================================================ -->
+    <section id="mp-mcp" class="mp-mcp" aria-labelledby="mp-mcp-title">
+      <div class="mp-mcp__panel mp-reveal">
+        <div class="mp-mcp__text">
+          <span class="mp-mcp__badge" data-i18n="MCP beta">MCP beta</span>
+          <h2 id="mp-mcp-title" class="mp-home__h2" data-i18n="Connect your AI assistant to MyParcel">Connect your AI assistant to MyParcel</h2>
+          <p data-i18n="The MyParcel MCP server connects AI assistants that support the Model Context Protocol to your MyParcel account. The beta is closed: request access to take part.">The MyParcel MCP server connects AI assistants that support the Model Context Protocol to your MyParcel account. The beta is closed: request access to take part.</p>
+          <ul class="mp-checks">
+            <li><span data-i18n="Works with assistants that support MCP">Works with assistants that support MCP</span></li>
+            <li><span data-i18n="You sign in with your MyParcel account">You sign in with your MyParcel account</span></li>
+          </ul>
+          <a class="mp-btn mp-btn--primary mp-mcp__go" href="https://mcp.myparcel.ai/beta">
+            <span data-i18n="Request beta access">Request beta access</span>
+            <span class="mp-mcp__go-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="mp-mcp__art" aria-hidden="true">
+          <div class="mp-mcp__node">
+            <span class="mp-mcp__icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+            </span>
+            <span data-i18n="Your AI assistant">Your AI assistant</span>
+          </div>
+          <span class="mp-mcp__wire"><span class="mp-mcp__pulse"></span></span>
+          <div class="mp-mcp__node mp-mcp__node--server">
+            <span class="mp-mcp__icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
+            </span>
+            <span data-i18n="MCP server">MCP server</span>
+            <code>mcp.myparcel.ai</code>
+          </div>
+          <span class="mp-mcp__wire"><span class="mp-mcp__pulse mp-mcp__pulse--late"></span></span>
+          <div class="mp-mcp__node">
+            <span class="mp-mcp__icon mp-mcp__icon--brand">
+              <img src="/images/myparcel-mark.svg" alt="" width="26" height="26" />
+            </span>
+            <span data-i18n="Your MyParcel account">Your MyParcel account</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ============================================================
