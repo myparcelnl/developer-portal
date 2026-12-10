@@ -429,6 +429,13 @@ export const integrationGroups: IntegrationGroup[] = [
         links: [docs('/platforms/etsy.html'), site('https://www.myparcel.nl/koppelingen/etsy-verzenden/')],
       },
       {
+        name: 'TikTok Shop',
+        logo: 'tiktok.svg',
+        markets: NLBE_IT,
+        byMyParcel: true,
+        links: [docs('/platforms/tiktok-shop.html')],
+      },
+      {
         name: 'e-tailize',
         logo: 'e-tailize.png',
         markets: NLBE,
