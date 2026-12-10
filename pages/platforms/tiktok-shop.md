@@ -84,7 +84,7 @@ Follow these steps in one go. On the MyParcel side you have 5 minutes to log in 
 9. Click **Approve and connect**.
 
 ::: tip Only one MyParcel shop?
-If your MyParcel user has access to one shop only, MyParcel skips this page. All TikTok shops you authorised are linked to that shop.
+If your MyParcel user has access to one shop only, MyParcel skips this page. All TikTok shops you authorised are linked to that shop. To stop, do not authorise the app in TikTok, or disconnect afterwards, see [§7](#7-reconnecting-and-disconnecting).
 :::
 
 ### Check the result
@@ -102,11 +102,11 @@ If your MyParcel user has access to one shop only, MyParcel skips this page. All
 Each MyParcel shop gets one TikTok sales channel. If you link more than one TikTok shop to the same MyParcel shop, they share that sales channel.
 
 ::: warning Deny to stop
-Do you want to stop? Click **Deny** on the MyParcel page. You then see **Connection cancelled**. Nothing is connected.
+Do you want to stop? Click **Deny** on the page **Connect your TikTok account to MyParcel**. You then see **Connection cancelled**. Nothing is connected.
 :::
 
 ## 4 · What you allow
-On the MyParcel page you give MyParcel permission to:
+On the page **Connect your TikTok account to MyParcel**, under **What you allow**, you give MyParcel permission to:
 
 | Permission | What MyParcel does with it |
 | --- | --- |
@@ -134,7 +134,7 @@ MyParcel receives your orders from the moment you connect. An order that was alr
 As soon as the shipment has a tracking number, MyParcel marks the package as shipped at TikTok, with the tracking number and the carrier. TikTok then shows the order as shipped.
 
 ::: warning Use a carrier that TikTok allows
-For each order, TikTok decides which carriers you can use. That list depends on the country you ship from and the country you ship to. If you ship with a carrier that is not on the list, MyParcel cannot send the tracking number to TikTok.
+For each order, TikTok decides which carriers you can use. If you ship with a carrier that is not on the list, MyParcel cannot send the tracking number to TikTok.
 :::
 
 ## 7 · Reconnecting and disconnecting

@@ -86,7 +86,7 @@ Le pagine di MyParcel in questi passaggi sono in inglese. Per questo i pulsanti 
 9. Clicca su **Approve and connect**.
 
 ::: tip Un solo negozio MyParcel?
-Se il tuo utente MyParcel ha accesso a un solo negozio, MyParcel salta questa pagina. Tutti i negozi TikTok che hai autorizzato vengono collegati a quel negozio.
+Se il tuo utente MyParcel ha accesso a un solo negozio, MyParcel salta questa pagina. Tutti i negozi TikTok che hai autorizzato vengono collegati a quel negozio. Per fermarti, non autorizzare l'app in TikTok, oppure scollega dopo, vedi [§7](#7-ricollegare-e-scollegare).
 :::
 
 ### Controllare il risultato
@@ -104,11 +104,11 @@ Se il tuo utente MyParcel ha accesso a un solo negozio, MyParcel salta questa pa
 Ogni negozio MyParcel riceve un solo canale di vendita TikTok. Se colleghi più negozi TikTok allo stesso negozio MyParcel, condividono quel canale di vendita.
 
 ::: warning Deny per fermarti
-Vuoi fermarti? Clicca su **Deny** nella pagina di MyParcel. Vedi allora **Connection cancelled**. Non viene collegato niente.
+Vuoi fermarti? Clicca su **Deny** nella pagina **Connect your TikTok account to MyParcel**. Vedi allora **Connection cancelled**. Non viene collegato niente.
 :::
 
 ## 4 · Cosa autorizzi
-Nella pagina di MyParcel dai a MyParcel il permesso di:
+Nella pagina **Connect your TikTok account to MyParcel**, sotto **What you allow**, dai a MyParcel il permesso di:
 
 | Permesso | Cosa ne fa MyParcel |
 | --- | --- |
@@ -136,7 +136,7 @@ MyParcel riceve i tuoi ordini dal momento in cui ti colleghi. Un ordine che era 
 Appena la spedizione ha un numero di tracking, MyParcel segna il pacco come spedito su TikTok, con il numero di tracking e il corriere. TikTok mostra allora l'ordine come spedito.
 
 ::: warning Usa un corriere che TikTok consente
-Per ogni ordine, TikTok decide quali corrieri puoi usare. L'elenco dipende dal paese da cui spedisci e dal paese di destinazione. Se spedisci con un corriere che non è nell'elenco, MyParcel non può inviare il numero di tracking a TikTok.
+Per ogni ordine, TikTok decide quali corrieri puoi usare. Se spedisci con un corriere che non è nell'elenco, MyParcel non può inviare il numero di tracking a TikTok.
 :::
 
 ## 7 · Ricollegare e scollegare

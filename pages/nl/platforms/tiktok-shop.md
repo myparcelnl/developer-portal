@@ -86,7 +86,7 @@ De pagina's van MyParcel in deze stappen zijn in het Engels. Daarom staan de kno
 9. Klik op **Approve and connect**.
 
 ::: tip Maar één MyParcel-shop?
-Heeft je MyParcel-gebruiker toegang tot maar één shop, dan slaat MyParcel deze pagina over. Alle TikTok-shops die je hebt geautoriseerd, worden aan die shop gekoppeld.
+Heeft je MyParcel-gebruiker toegang tot maar één shop, dan slaat MyParcel deze pagina over. Alle TikTok-shops die je hebt geautoriseerd, worden aan die shop gekoppeld. Wil je stoppen? Autoriseer de app dan niet in TikTok, of verbreek de koppeling achteraf, zie [§7](#7-opnieuw-koppelen-en-verbreken).
 :::
 
 ### Het resultaat controleren
@@ -104,11 +104,11 @@ Heeft je MyParcel-gebruiker toegang tot maar één shop, dan slaat MyParcel deze
 Elke MyParcel-shop krijgt één TikTok-verkoopkanaal. Koppel je meer dan één TikTok-shop aan dezelfde MyParcel-shop, dan delen ze dat verkoopkanaal.
 
 ::: warning Deny om te stoppen
-Wil je stoppen? Klik op **Deny** op de pagina van MyParcel. Je ziet dan **Connection cancelled**. Er is niets gekoppeld.
+Wil je stoppen? Klik op **Deny** op de pagina **Connect your TikTok account to MyParcel**. Je ziet dan **Connection cancelled**. Er is niets gekoppeld.
 :::
 
 ## 4 · Waar je toestemming voor geeft
-Op de pagina van MyParcel geef je MyParcel toestemming om:
+Op de pagina **Connect your TikTok account to MyParcel**, onder **What you allow**, geef je MyParcel toestemming om:
 
 | Toestemming | Wat MyParcel ermee doet |
 | --- | --- |
@@ -136,7 +136,7 @@ MyParcel ontvangt je orders vanaf het moment dat je koppelt. Een order die al kl
 Zodra de zending een trackingnummer heeft, meldt MyParcel het pakket als verzonden bij TikTok, met het trackingnummer en de vervoerder. TikTok toont de order dan als verzonden.
 
 ::: warning Gebruik een vervoerder die TikTok toestaat
-TikTok bepaalt per order welke vervoerders je kunt gebruiken. Die lijst hangt af van het land waar je vandaan verstuurt en het land waar het pakket naartoe gaat. Verstuur je met een vervoerder die niet op de lijst staat, dan kan MyParcel het trackingnummer niet naar TikTok sturen.
+TikTok bepaalt per order welke vervoerders je kunt gebruiken. Verstuur je met een vervoerder die niet op de lijst staat, dan kan MyParcel het trackingnummer niet naar TikTok sturen.
 :::
 
 ## 7 · Opnieuw koppelen en verbreken
