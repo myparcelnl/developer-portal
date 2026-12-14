@@ -585,7 +585,7 @@ Wat er gebeurt met de delivery options die je teruggeeft:
 - **Checkout:** de filter verandert niet wat de checkout toont. Gebruik `mpwc_checkout_show_delivery_options` om de delivery options te verbergen.
 - **Lege array:** als je een lege array teruggeeft, slaat de plugin de delivery options uit de checkout niet op bij de order. De order heeft dan de standaard delivery options, zoals het pakkettype `package`.
 - **Geen array teruggegeven:** als je filter geen array teruggeeft, slaat de plugin de delivery options zonder jouw wijzigingen op en schrijft ze een waarschuwing in de log.
-- **Meer dan één call:** de filter kan vaker draaien voor dezelfde order. Geef bij dezelfde invoer hetzelfde resultaat terug, en sla geen data op en stuur geen requests vanuit de filter.
+- **Meer dan één call:** de filter draait één keer elke keer dat de klant de order plaatst. Als een betaling mislukt en de klant de order opnieuw plaatst, draait de filter opnieuw voor dezelfde order. Geef bij dezelfde invoer hetzelfde resultaat terug, en sla geen data op en stuur geen requests vanuit de filter.
 
 Deze filter is beschikbaar in plugin-versies die na 6.13.4 zijn uitgebracht.
 

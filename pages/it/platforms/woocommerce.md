@@ -585,7 +585,7 @@ Cosa succede con le delivery options che restituisci:
 - **Checkout:** il filter non cambia ciò che il checkout mostra. Per nascondere le delivery options, usa `mpwc_checkout_show_delivery_options`.
 - **Array vuoto:** quando restituisci un array vuoto, il plugin non salva le delivery options del checkout nell'ordine. L'ordine ha allora le delivery options predefinite, come il tipo di pacco `package`.
 - **Nessun array restituito:** quando il tuo filter non restituisce un array, il plugin salva le delivery options senza le tue modifiche e scrive un warning nel log.
-- **Più chiamate:** il filter può girare più volte per lo stesso ordine. Restituisci lo stesso risultato per lo stesso input e non salvare dati né inviare request dal filter.
+- **Più chiamate:** il filter gira una volta ogni volta che il cliente effettua l'ordine. Quando un pagamento fallisce e il cliente effettua di nuovo l'ordine, il filter gira di nuovo per lo stesso ordine. Restituisci lo stesso risultato per lo stesso input e non salvare dati né inviare request dal filter.
 
 Questo filter è disponibile nelle versioni del plugin rilasciate dopo la 6.13.4.
 

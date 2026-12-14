@@ -585,7 +585,7 @@ Ce qui se passe avec les delivery options que vous renvoyez :
 - **Checkout :** le filtre ne change pas ce que le checkout affiche. Pour masquer les delivery options, utilisez `mpwc_checkout_show_delivery_options`.
 - **Array vide :** quand vous renvoyez un array vide, le plugin n'enregistre pas les delivery options du checkout dans la commande. La commande a alors les delivery options par défaut, comme le type de colis `package`.
 - **Aucun array renvoyé :** quand votre filtre ne renvoie pas d'array, le plugin enregistre les delivery options sans vos modifications et enregistre un avertissement dans les logs.
-- **Plusieurs appels :** le filtre peut s'exécuter plusieurs fois pour la même commande. Renvoyez le même résultat pour les mêmes données, n'enregistrez pas de données et n'envoyez pas de requêtes depuis le filtre.
+- **Plusieurs appels :** le filtre s'exécute une fois chaque fois que le client passe la commande. Quand un paiement échoue et que le client passe la commande à nouveau, le filtre s'exécute à nouveau pour la même commande. Renvoyez le même résultat pour les mêmes données, n'enregistrez pas de données et n'envoyez pas de requêtes depuis le filtre.
 
 Ce filtre est disponible dans les versions du plugin publiées après la 6.13.4.
 

@@ -585,7 +585,7 @@ What happens with the delivery options you return:
 - **Checkout:** the filter does not change what the checkout shows. To hide the delivery options, use `mpwc_checkout_show_delivery_options`.
 - **Empty array:** when you return an empty array, the plugin does not save the delivery options from the checkout to the order. The order then has the default delivery options, such as the package type `package`.
 - **No array returned:** when your filter does not return an array, the plugin saves the delivery options without your changes and logs a warning.
-- **More than one call:** the filter can run more than once for the same order. Return the same result for the same input, and do not save data or send requests from the filter.
+- **More than one call:** the filter runs once each time the customer places the order. When a payment fails and the customer places the order again, the filter runs again for the same order. Return the same result for the same input, and do not save data or send requests from the filter.
 
 This filter is available in plugin versions released after 6.13.4.
 
