@@ -583,7 +583,7 @@ What happens with the delivery options you return:
 - **Package type:** set `packageType` to a value from the *Name* column of the [package types in the PHP SDK guide](../guides/php-sdk.md#package-types), such as `mailbox`. When the plugin does not know the name, the order gets the package type `package`.
 - **Pickup point:** when the customer chose a pickup point, `deliveryType` is `pickup`. Not each package type can go to a pickup point. Check `deliveryType` before you change the package type, as the example does.
 - **Checkout:** the filter does not change what the checkout shows. To hide the delivery options, use `mpwc_checkout_show_delivery_options`.
-- **Empty array:** when you return an empty array, the plugin does not use the delivery options from the checkout for the order.
+- **Empty array:** when you return an empty array, the plugin does not save the delivery options from the checkout to the order. The order then has the default delivery options, such as the package type `package`.
 - **No array returned:** when your filter does not return an array, the plugin saves the delivery options without your changes and logs a warning.
 - **More than one call:** the filter can run more than once for the same order. Return the same result for the same input, and do not save data or send requests from the filter.
 

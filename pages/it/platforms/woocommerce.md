@@ -583,7 +583,7 @@ Cosa succede con le delivery options che restituisci:
 - **Tipo di pacco:** imposta `packageType` su un valore della colonna *Nome* dei [package type nella guida PHP SDK](../guides/php-sdk.md#package-type), come `mailbox`. Quando il plugin non conosce il nome, l'ordine riceve il tipo di pacco `package`.
 - **Pickup point:** quando il cliente ha scelto un pickup point, `deliveryType` è `pickup`. Non tutti i tipi di pacco possono andare a un pickup point. Controlla `deliveryType` prima di cambiare il tipo di pacco, come fa l'esempio.
 - **Checkout:** il filter non cambia ciò che il checkout mostra. Per nascondere le delivery options, usa `mpwc_checkout_show_delivery_options`.
-- **Array vuoto:** quando restituisci un array vuoto, il plugin non usa le delivery options del checkout per l'ordine.
+- **Array vuoto:** quando restituisci un array vuoto, il plugin non salva le delivery options del checkout nell'ordine. L'ordine ha allora le delivery options predefinite, come il tipo di pacco `package`.
 - **Nessun array restituito:** quando il tuo filter non restituisce un array, il plugin salva le delivery options senza le tue modifiche e scrive un warning nel log.
 - **Più chiamate:** il filter può girare più volte per lo stesso ordine. Restituisci lo stesso risultato per lo stesso input e non salvare dati né inviare request dal filter.
 
