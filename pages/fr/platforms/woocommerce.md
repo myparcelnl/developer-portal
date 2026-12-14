@@ -580,7 +580,7 @@ Le filtre reçoit ces arguments :
 
 Ce qui se passe avec les delivery options que vous renvoyez :
 
-- **Type de colis :** donnez à `packageType` une valeur de la colonne *Name* des [package types du guide PHP SDK](../guides/php-sdk.md#package-types), comme `mailbox`. Quand le plugin ne connaît pas le nom, la commande reçoit le type de colis `package`.
+- **Type de colis :** donnez à `packageType` l'un de ces noms : `package`, `mailbox`, `letter`, `digital_stamp`, `package_small`, `pallet` ou `envelope`. La liste vient de [`ApiMapperService` dans le PHP SDK v11 ↗](https://github.com/myparcelnl/sdk/blob/main/src/Services/Mapping/ApiMapperService.php). Les noms sont sensibles à la casse : le plugin ne connaît pas `MAILBOX`. Quand le plugin ne connaît pas le nom, la commande reçoit le type de colis `package`. Tous les transporteurs ne peuvent pas envoyer tous les types de colis.
 - **Point relais :** quand le client a choisi un point relais, `deliveryType` vaut `pickup`. Tous les types de colis ne peuvent pas aller à un point relais. Vérifiez `deliveryType` avant de modifier le type de colis, comme le fait l'exemple.
 - **Checkout :** le filtre ne change pas ce que le checkout affiche. Pour masquer les delivery options, utilisez `mpwc_checkout_show_delivery_options`.
 - **Array vide :** quand vous renvoyez un array vide, le plugin n'enregistre pas les delivery options du checkout dans la commande. La commande a alors les delivery options par défaut, comme le type de colis `package`.

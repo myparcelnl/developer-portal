@@ -580,7 +580,7 @@ De filter krijgt deze argumenten:
 
 Wat er gebeurt met de delivery options die je teruggeeft:
 
-- **Pakkettype:** zet `packageType` op een waarde uit de kolom *Naam* van de [package types in de PHP SDK-guide](../guides/php-sdk.md#package-types), zoals `mailbox`. Als de plugin de naam niet kent, krijgt de order het pakkettype `package`.
+- **Pakkettype:** zet `packageType` op een van deze namen: `package`, `mailbox`, `letter`, `digital_stamp`, `package_small`, `pallet` of `envelope`. De lijst komt uit [`ApiMapperService` in de PHP SDK v11 ↗](https://github.com/myparcelnl/sdk/blob/main/src/Services/Mapping/ApiMapperService.php). De namen zijn hoofdlettergevoelig: de plugin kent `MAILBOX` niet. Als de plugin de naam niet kent, krijgt de order het pakkettype `package`. Niet elke vervoerder kan elk pakkettype versturen.
 - **Afhaalpunt:** als de klant een afhaalpunt koos, is `deliveryType` gelijk aan `pickup`. Niet elk pakkettype kan naar een afhaalpunt. Controleer `deliveryType` voordat je het pakkettype wijzigt, zoals het voorbeeld doet.
 - **Checkout:** de filter verandert niet wat de checkout toont. Gebruik `mpwc_checkout_show_delivery_options` om de delivery options te verbergen.
 - **Lege array:** als je een lege array teruggeeft, slaat de plugin de delivery options uit de checkout niet op bij de order. De order heeft dan de standaard delivery options, zoals het pakkettype `package`.

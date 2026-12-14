@@ -580,7 +580,7 @@ The filter gets these arguments:
 
 What happens with the delivery options you return:
 
-- **Package type:** set `packageType` to a value from the *Name* column of the [package types in the PHP SDK guide](../guides/php-sdk.md#package-types), such as `mailbox`. When the plugin does not know the name, the order gets the package type `package`.
+- **Package type:** set `packageType` to one of these names: `package`, `mailbox`, `letter`, `digital_stamp`, `package_small`, `pallet` or `envelope`. The list comes from [`ApiMapperService` in the PHP SDK v11 ↗](https://github.com/myparcelnl/sdk/blob/main/src/Services/Mapping/ApiMapperService.php). The names are case-sensitive: the plugin does not know `MAILBOX`. When the plugin does not know the name, the order gets the package type `package`. Not each carrier can send each package type.
 - **Pickup point:** when the customer chose a pickup point, `deliveryType` is `pickup`. Not each package type can go to a pickup point. Check `deliveryType` before you change the package type, as the example does.
 - **Checkout:** the filter does not change what the checkout shows. To hide the delivery options, use `mpwc_checkout_show_delivery_options`.
 - **Empty array:** when you return an empty array, the plugin does not save the delivery options from the checkout to the order. The order then has the default delivery options, such as the package type `package`.

@@ -580,7 +580,7 @@ Il filter riceve questi argomenti:
 
 Cosa succede con le delivery options che restituisci:
 
-- **Tipo di pacco:** imposta `packageType` su un valore della colonna *Nome* dei [package type nella guida PHP SDK](../guides/php-sdk.md#package-type), come `mailbox`. Quando il plugin non conosce il nome, l'ordine riceve il tipo di pacco `package`.
+- **Tipo di pacco:** imposta `packageType` su uno di questi nomi: `package`, `mailbox`, `letter`, `digital_stamp`, `package_small`, `pallet` o `envelope`. L'elenco viene da [`ApiMapperService` nel PHP SDK v11 ↗](https://github.com/myparcelnl/sdk/blob/main/src/Services/Mapping/ApiMapperService.php). I nomi distinguono tra maiuscole e minuscole: il plugin non conosce `MAILBOX`. Quando il plugin non conosce il nome, l'ordine riceve il tipo di pacco `package`. Non tutti i vettori possono spedire tutti i tipi di pacco.
 - **Pickup point:** quando il cliente ha scelto un pickup point, `deliveryType` è `pickup`. Non tutti i tipi di pacco possono andare a un pickup point. Controlla `deliveryType` prima di cambiare il tipo di pacco, come fa l'esempio.
 - **Checkout:** il filter non cambia ciò che il checkout mostra. Per nascondere le delivery options, usa `mpwc_checkout_show_delivery_options`.
 - **Array vuoto:** quando restituisci un array vuoto, il plugin non salva le delivery options del checkout nell'ordine. L'ordine ha allora le delivery options predefinite, come il tipo di pacco `package`.
