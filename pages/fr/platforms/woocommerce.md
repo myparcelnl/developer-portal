@@ -551,7 +551,7 @@ Ce filtre est disponible dans les versions du plugin publiées après la 6.10.3.
 ### Modifier les delivery options quand une commande est passée
 Certaines boutiques déterminent le type de colis avec leur propre code, par exemple à partir de la méthode d'expédition choisie par le client. Le filtre `mpwc_checkout_place_order_delivery_options` vous permet de modifier les delivery options d'une nouvelle commande avant que le plugin les enregistre dans la commande.
 
-Le filtre s'exécute quand le client passe la commande, dans le checkout classique et dans le bloc Checkout de WooCommerce. Il ne s'exécute pas quand le plugin lit la commande plus tard. Un type de colis que vous modifiez sur la page détail de commande reste en place.
+Le filtre s'exécute quand le client passe la commande, dans le checkout classique et dans le bloc Checkout de WooCommerce. Il ne s'exécute pas quand le plugin lit la commande plus tard. Un type de colis que vous modifiez sur la page détail de commande reste en place. Il y a une exception : quand un callback de `mpwc_checkout_order_delivery_options` définit `packageType`, cette valeur remplace le type de colis enregistré chaque fois que le plugin lit la commande.
 
 Cet exemple donne le type de colis `mailbox` à chaque commande avec la méthode d'expédition `flat_rate`, sauf si le client a choisi un point relais :
 

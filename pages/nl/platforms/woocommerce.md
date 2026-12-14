@@ -551,7 +551,7 @@ Deze filter is beschikbaar in plugin-versies die na 6.10.3 zijn uitgebracht.
 ### De delivery options aanpassen als een order wordt geplaatst
 Sommige shops bepalen het pakkettype met eigen code, bijvoorbeeld op basis van de verzendmethode die de klant koos. Met de filter `mpwc_checkout_place_order_delivery_options` pas je de delivery options van een nieuwe order aan, voordat de plugin ze bij de order opslaat.
 
-De filter draait als de klant de order plaatst, in de klassieke checkout en in het Checkout-blok van WooCommerce. De filter draait niet als de plugin de order later leest. Een pakkettype dat je op de order-detailpagina wijzigt, blijft staan.
+De filter draait als de klant de order plaatst, in de klassieke checkout en in het Checkout-blok van WooCommerce. De filter draait niet als de plugin de order later leest. Een pakkettype dat je op de order-detailpagina wijzigt, blijft staan. Er is één uitzondering: als een callback van `mpwc_checkout_order_delivery_options` `packageType` zet, vervangt die waarde het opgeslagen pakkettype elke keer dat de plugin de order leest.
 
 Dit voorbeeld geeft elke order met de verzendmethode `flat_rate` het pakkettype `mailbox`, behalve als de klant een afhaalpunt koos:
 

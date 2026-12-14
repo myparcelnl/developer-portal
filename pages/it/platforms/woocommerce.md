@@ -551,7 +551,7 @@ Questo filter è disponibile nelle versioni del plugin rilasciate dopo la 6.10.3
 ### Cambiare le delivery options quando un ordine viene effettuato
 Alcuni shop decidono il tipo di pacco con codice proprio, per esempio in base al metodo di spedizione scelto dal cliente. Il filter `mpwc_checkout_place_order_delivery_options` ti permette di cambiare le delivery options di un nuovo ordine prima che il plugin le salvi nell'ordine.
 
-Il filter gira quando il cliente effettua l'ordine, nel checkout classico e nel blocco Checkout di WooCommerce. Non gira quando il plugin legge l'ordine più tardi. Un tipo di pacco che cambi nella pagina dettaglio ordine resta.
+Il filter gira quando il cliente effettua l'ordine, nel checkout classico e nel blocco Checkout di WooCommerce. Non gira quando il plugin legge l'ordine più tardi. Un tipo di pacco che cambi nella pagina dettaglio ordine resta. C'è un'eccezione: quando un callback di `mpwc_checkout_order_delivery_options` imposta `packageType`, quel valore sostituisce il tipo di pacco salvato ogni volta che il plugin legge l'ordine.
 
 Questo esempio dà il tipo di pacco `mailbox` a ogni ordine con il metodo di spedizione `flat_rate`, tranne quando il cliente ha scelto un pickup point:
 
