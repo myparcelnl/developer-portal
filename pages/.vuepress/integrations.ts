@@ -614,6 +614,12 @@ export const integrationGroups: IntegrationGroup[] = [
         markets: NLBE,
         links: [extDocs('https://tillox.nl/integraties/myparcel/'), site('https://tillox.nl/')],
       },
+      {
+        name: 'Count-IT',
+        logo: 'count-it.png',
+        markets: NLBE,
+        links: [extDocs('https://www.count-it.eu/nl/koppelingen/myparcel'), site('https://www.count-it.eu/')],
+      },
     ],
   },
   {
