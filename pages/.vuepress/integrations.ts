@@ -224,7 +224,7 @@ export const integrationGroups: IntegrationGroup[] = [
         comingSoon: ['it'],
         byMyParcel: true,
         links: [
-          oldPortal('documentation/15.shopware.html'),
+          docs('/platforms/shopware.html'),
           site('https://store.shopware.com/en/myparcel.html'),
         ],
       },
