@@ -220,8 +220,7 @@ export const integrationGroups: IntegrationGroup[] = [
       {
         name: 'Shopware',
         logo: 'shopware.svg',
-        markets: NLBE,
-        comingSoon: ['it'],
+        markets: NLBE_IT,
         byMyParcel: true,
         links: [
           docs('/platforms/shopware.html'),
