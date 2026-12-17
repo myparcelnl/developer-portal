@@ -4,7 +4,7 @@ description: "From zero to a shipped parcel on Shopware 6.7: install the plugin,
 ---
 
 ::: tip In short
-The MyParcel plugin connects your Shopware 6.7 shop to MyParcel. Customers pick a delivery moment or pickup point in the checkout, you create and print labels from the Shopware admin, and the plugin can add the barcode to the order as a tracking code. No code needed: everything runs from the admin.
+The MyParcel plugin connects your Shopware 6.7 shop to MyParcel. Customers pick a delivery moment or pickup location in the checkout, you create and print labels from the Shopware admin, and the plugin can add the barcode to the order as a tracking code. No code needed: everything runs from the admin.
 :::
 
 ::: warning Shopware 6.5 or 6.6?
@@ -354,7 +354,7 @@ No. The API key and the settings apply to the whole installation, for all sales 
 ### How do I change the sender address on the label?
 The sender address comes from your MyParcel backoffice (*Shop settings → General*), not from Shopware.
 
-### Customer picks a pickup point: where do I see it?
+### Customer picks a pickup location: where do I see it?
 In the MyParcel data of the order and on the label. The shipping address of the order stays the address of the customer.
 
 ### Does the plugin cost money?
