@@ -192,7 +192,7 @@ Il plugin non crea metodi di spedizione. Usi i tuoi metodi di spedizione di Shop
 
 Un metodo di spedizione si può collegare a un solo tipo di pacco. La lista mostra *Already selected under: …* per un metodo di spedizione già collegato a un altro tipo di pacco. Disattiva **Show assigned** per nascondere i metodi di spedizione collegati a un altro tipo di pacco.
 
-La lista a sinistra ha anche **Default** e **None**. *Default* usa tutti i tipi di pacco dei tuoi corrieri. *None* disattiva le opzioni di consegna per il metodo di spedizione.
+La lista a sinistra ha anche **Default** e **None**. *Default* usa tutti i tipi di pacco dei tuoi vettori. *None* disattiva le opzioni di consegna per il metodo di spedizione.
 
 ### Pickup point
 - **Default view**: *List* o *Map*.
