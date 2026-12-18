@@ -44,7 +44,7 @@ Genoeg om vandaag je eerste echte order te versturen. Dieper configureren doe je
 
 ## 1 · Plugin installeren
 ::: warning Versie-eisen
-De plugin werkt op **Shopware 6.7.12** en nieuwere 6.7-versies, met **PHP 8.2 tot en met 8.5**. Zie de [requirements in de README](https://github.com/myparcelnl/shopware#requirements).
+De plugin werkt op **Shopware 6.7.12** en nieuwere 6.7-versies. Vanaf pluginversie 1.1 is **PHP 8.3 tot en met 8.5** nodig; versie 1.0 werkt ook op PHP 8.2. Zie de [requirements in de README](https://github.com/myparcelnl/shopware#requirements).
 :::
 
 Voordat je in Shopware begint, regel je dit in je MyParcel-backoffice:
