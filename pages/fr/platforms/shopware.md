@@ -44,7 +44,7 @@ De quoi expédier votre première vraie commande dès aujourd'hui. Pour une conf
 
 ## 1 · Installer le plugin
 ::: warning Versions requises
-Le plugin fonctionne sur **Shopware 6.7.12** et les versions 6.7 plus récentes, avec **PHP 8.2 à 8.5**. Voir les [requirements dans le README](https://github.com/myparcelnl/shopware#requirements).
+Le plugin fonctionne sur **Shopware 6.7.12** et les versions 6.7 plus récentes. À partir de la version 1.1, il nécessite **PHP 8.3 à 8.5** ; la version 1.0 fonctionne aussi avec PHP 8.2. Voir les [requirements dans le README](https://github.com/myparcelnl/shopware#requirements).
 :::
 
 Avant de commencer dans Shopware, réglez ceci dans votre back-office MyParcel :
