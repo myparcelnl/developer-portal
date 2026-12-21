@@ -549,9 +549,9 @@ What happens with the address you return:
 This filter is available in plugin versions released after 6.10.3.
 
 ### Change the delivery options when an order is placed
-Some shops decide the package type with their own code, for example from the shipping method that the customer chose. The filter `mpwc_checkout_place_order_delivery_options` lets you change the delivery options of a new order before the plugin saves them to the order.
+The filter `mpwc_checkout_place_order_delivery_options` lets you change the delivery options of a new order before the plugin saves them to the order. The filter runs when the customer places the order, in the classic checkout and in the Checkout block of WooCommerce. When a payment fails and the customer places the order again, the filter runs again for the same order. Return the same result for the same input, and do not save data or send requests from the filter.
 
-The filter runs when the customer places the order, in the classic checkout and in the Checkout block of WooCommerce. It does not run when the plugin reads the order later. A package type that you change on the order detail page stays. There is one exception: when a callback of `mpwc_checkout_order_delivery_options` sets `packageType`, that value replaces the saved package type each time the plugin reads the order.
+A package type that you change on the order detail page stays. There is one exception: when a callback of `mpwc_checkout_order_delivery_options` sets `packageType`, that value replaces the saved package type each time the plugin reads the order.
 
 This example gives each order with the shipping method `flat_rate` the package type `mailbox`, unless the customer chose a pickup point:
 
@@ -571,23 +571,28 @@ add_filter('mpwc_checkout_place_order_delivery_options', function (array $delive
 }, 10, 2);
 ```
 
-The filter gets these arguments:
+The filter gets these arguments. Register the filter with `2` accepted arguments, or your callback does not get `$order`:
 
 | Argument | What it holds |
 | --- | --- |
-| `$deliveryOptions` | The delivery options that the checkout sent, as an array. It holds what the delivery options widget returns in the `event.detail` of `myparcel_updated_delivery_options`, see [Delivery Options](delivery-options.md). For example, `carrier` is a name in lower case, such as `postnl`. The array is empty when the checkout sent no delivery options, for example because the checkout does not show them. |
-| `$order` | The `WC_Order` that the customer places. Read the shipping method that the customer chose from it with `$order->get_shipping_methods()`. To get this argument, register the filter with `2` accepted arguments. |
+| `$deliveryOptions` | The delivery options that the checkout sent, as an array. It holds what the delivery options widget returns in the `event.detail` of `myparcel_updated_delivery_options`, see [Delivery Options](delivery-options.md). The array is empty when the checkout sent no delivery options, for example because the checkout does not show them. |
+| `$order` | The `WC_Order` that the customer places. |
 
-What happens with the delivery options you return:
+Return the array with your changes. Some of its keys:
 
-- **Package type:** set `packageType` to one of these names: `package`, `mailbox`, `letter`, `digital_stamp`, `package_small`, `pallet` or `envelope`. The list comes from [`ApiMapperService` in the PHP SDK v11 ↗](https://github.com/myparcelnl/sdk/blob/main/src/Services/Mapping/ApiMapperService.php). The names are case-sensitive: the plugin does not know `MAILBOX`. When the plugin does not know the name, the order gets the package type `package`. Not each carrier can send each package type.
-- **Pickup point:** when the customer chose a pickup point, `deliveryType` is `pickup`. Not each package type can go to a pickup point. Check `deliveryType` before you change the package type, as the example does.
-- **Export:** when you export the order, the plugin checks the package type against the carrier, the destination and the weight. When the package type does not fit, the plugin uses another package type of the carrier that fits, or `package` when no package type fits. The plugin shows no message when it does this.
-- **Checkout:** the filter does not change what the checkout shows. To hide the delivery options, use `mpwc_checkout_show_delivery_options`.
-- **Order total:** the filter does not change the order total. The price of the delivery options in the order total stays as the checkout calculated it.
+| Key | What it holds |
+| --- | --- |
+| `packageType` | The package type of the order. Set it to one of these names: `package`, `mailbox`, `letter`, `digital_stamp`, `package_small`, `pallet` or `envelope`. The list comes from [`ApiMapperService` in the PHP SDK v11 ↗](https://github.com/myparcelnl/sdk/blob/main/src/Services/Mapping/ApiMapperService.php). The names are case-sensitive: the plugin does not know `MAILBOX`. When the plugin does not know the name, the order gets the package type `package`. |
+| `deliveryType` | `pickup` when the customer chose a pickup point. Not every package type can go to a pickup point. Check this key before you change `packageType`, as the example does. |
+| `carrier` | A name in lower case, such as `postnl`. |
+
+What the plugin does with the delivery options you return:
+
 - **Empty array:** when you return an empty array, the plugin does not save the delivery options from the checkout to the order. The order then has the default delivery options, such as the package type `package`.
 - **No array returned:** when your filter does not return an array, the plugin saves the delivery options without your changes and logs a warning.
-- **More than one call:** the filter runs once each time the customer places the order. When a payment fails and the customer places the order again, the filter runs again for the same order. Return the same result for the same input, and do not save data or send requests from the filter.
+- **Export:** not every carrier can send each package type. When you export the order, the plugin checks the package type against the carrier, the destination and the weight. When the package type does not fit, the plugin uses another package type of the carrier that fits, or `package` when no package type fits. The plugin shows no message when it does this.
+- **Checkout:** the filter does not change what the checkout shows. To hide the delivery options, use `mpwc_checkout_show_delivery_options`.
+- **Order total:** the filter does not change the order total. The price of the delivery options in the order total stays as the checkout calculated it.
 
 This filter is available in plugin versions released after 6.13.4.
 
