@@ -151,7 +151,7 @@
 
   /* Light mint for text and outlines on dark surfaces, where Fresh and
      Monstera are too dark to read. */
-  --mp-accent-on-dark: var(--mp-accent-on-dark);
+  --mp-accent-on-dark: #6ee7b7;
   --mp-white: #ffffff;
 }
 
@@ -2191,47 +2191,83 @@ pre.mp-code-block code.hljs {
    ------------------------------------------------------------ */
 
 [data-theme="dark"] {
-  /* Surface scale: each step is visibly lighter than the one below, so
-     cards read as cards without leaning on shadows, which barely show
-     on a dark page. */
-  --mp-bg:          #011d18;   /* page */
-  --mp-bg-subtle:   #032d25;   /* = panel */
-  --mp-bg-muted:    #073b31;   /* = card */
-  --mp-hero-bg:     #02261f;
-  --mp-panel:       #032d25;
-  --mp-card:        #073b31;
-  --mp-raised:      #0c4a3e;
-  --mp-shadow:      0 12px 32px rgb(0 0 0 / 40%), inset 0 1px 0 rgb(255 255 255 / 5%);
+  /* Deep Green glass, taken from the Sales hub dashboard: a Deep Green page
+     with a soft Fresh glow, and surfaces that are Mint at low opacity, mixed
+     to solid colours here so menus and dropdowns stay opaque. Each step is
+     visibly lighter than the one below, because shadows barely show on a
+     dark page. */
+  --mp-bg:          #002621;   /* Deep Green: page */
+  --mp-bg-subtle:   #0d312c;   /* = panel, Mint 5.5% on Deep Green */
+  --mp-bg-muted:    #113530;   /* = card, Mint 7.5% */
+  --mp-hero-bg:     transparent; /* the page glow shows through */
+  --mp-panel:       #0d312c;
+  --mp-card:        #113530;
+  --mp-raised:      #20423e;   /* Mint 14% */
+  --mp-shadow:      0 24px 48px -24px rgb(0 0 0 / 50%), inset 0 1px 0 rgb(255 255 255 / 7%);
   --mp-shadow-soft: 0 4px 14px rgb(0 0 0 / 30%), inset 0 1px 0 rgb(255 255 255 / 5%);
-  --mp-shadow-lift: 0 18px 44px rgb(0 0 0 / 50%), inset 0 1px 0 rgb(255 255 255 / 7%);
+  --mp-shadow-lift: 0 24px 48px -20px rgb(0 0 0 / 60%), inset 0 1px 0 rgb(255 255 255 / 9%);
   --mp-track:       #2a5e51;
   --mp-callout-warn-bg:   rgb(250 216 37 / 12%);
   --mp-callout-danger-bg: rgb(184 27 35 / 18%);
-  --mp-border:      #0d4137;
-  --mp-border-soft: #0a3128;
+  --mp-border:      rgb(230 241 238 / 12%);
+  --mp-border-soft: rgb(230 241 238 / 8%);
 
-  --mp-text:        #edf5f2;
-  --mp-text-body:   #c8d8d3;
-  --mp-text-muted:  #92aba3;
-  --mp-text-faint:  #86a097;   /* 5.1:1 on bg-muted */
+  --mp-text:        #ffffff;
+  --mp-text-body:   rgb(230 241 238 / 80%);
+  --mp-text-muted:  rgb(230 241 238 / 68%);
+  --mp-text-faint:  rgb(230 241 238 / 60%);   /* 5:1 on the card step */
 
   --mp-text-accent: #4cc497;   /* Fresh is 3.2:1 on the dark background */
   --mp-text-orange: var(--mp-goldfish);
 
   /* Mint tokens become the panel step on dark */
-  --mp-mint:        #032d25;
+  --mp-mint:        #0d312c;
+
+  color-scheme: dark;
 }
 
-/* Body surface + nav glass */
-[data-theme="dark"] body { background: var(--mp-bg); color: var(--mp-text); }
-
-[data-theme="dark"] .mp-nav {
+/* Page surface: Deep Green with a Fresh glow and a faint dot grid near the
+   top. Both sit in fixed layers behind the content, so the page containers
+   are transparent in dark mode. */
+[data-theme="dark"] body {
   background: var(--mp-bg);
-  border-bottom-color: rgba(255, 255, 255, 0.06);
+  color: var(--mp-text);
+  isolation: isolate;
 }
+[data-theme="dark"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(55% 45% at 12% -5%, rgb(15 120 89 / 55%), transparent 70%),
+    radial-gradient(45% 40% at 95% 8%, rgb(15 92 71 / 60%), transparent 70%),
+    radial-gradient(60% 55% at 65% 105%, rgb(15 120 89 / 35%), transparent 70%),
+    radial-gradient(30% 30% at 40% 45%, rgb(230 241 238 / 4%), transparent 70%),
+    var(--mp-bg);
+  pointer-events: none;
+}
+[data-theme="dark"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgb(230 241 238 / 6%) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(70% 60% at 50% 0%, #000, transparent);
+  mask-image: radial-gradient(70% 60% at 50% 0%, #000, transparent);
+  pointer-events: none;
+}
+[data-theme="dark"] .mp-home,
+[data-theme="dark"] .mp-page { background: transparent; }
 
-/* Swap the Monstera logo mark to white on dark backgrounds */
-
+/* Nav and sidebars: frosted glass over the glow */
+[data-theme="dark"] .mp-nav {
+  background: rgb(0 38 33 / 72%);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
+  border-bottom-color: rgb(230 241 238 / 10%);
+}
 
 [data-theme="dark"] .mp-nav__search-btn {
   background: rgba(255, 255, 255, 0.05);
@@ -2309,7 +2345,9 @@ pre.mp-code-block code.hljs {
 /* Sidebars — reference + docs */
 [data-theme="dark"] .mp-sidebar,
 [data-theme="dark"] .mp-docs-sidebar {
-  background: var(--mp-bg-subtle);
+  background: rgb(0 20 17 / 38%);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
   border-right-color: var(--mp-border);
 }
 
