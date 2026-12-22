@@ -1,9 +1,9 @@
 ---
 title: PHP SDK v12
-description: "Use myparcelnl/sdk v12 to create shipments, fetch labels, track parcels, handle returns and webhooks, check carrier capabilities, and connect a shop with MyParcel Connect to push orders and receive commands."
+description: "Use myparcelnl/sdk v12 to create shipments, fetch labels, track parcels, handle returns and webhooks, search and validate addresses, check carrier capabilities, and connect a shop with MyParcel Connect to push orders and receive commands."
 ---
 
-Use this page to integrate with MyParcel through `myparcelnl/sdk` v12: create shipments, fetch labels, follow track and trace, create returns, subscribe to webhooks, check what a carrier offers, and connect a shop with MyParcel Connect to push orders and receive commands.
+Use this page to integrate with MyParcel through `myparcelnl/sdk` v12: create shipments, fetch labels, follow track and trace, create returns, subscribe to webhooks, search and validate addresses, check what a carrier offers, and connect a shop with MyParcel Connect to push orders and receive commands.
 
 ## Requirements
 
@@ -25,7 +25,7 @@ v12 authenticates in one of two ways:
 - **An API key.** Most services on this page take the key of your MyParcel account as their first constructor argument. Use this for an integration against your own shop.
 - **MyParcel Connect.** For an integration you publish and other people install. The merchant authorises the shop in their own browser and you never handle their API key. Connect authenticates the e-commerce services only, which today means the order push and the product push. See [MyParcel Connect](#myparcel-connect).
 
-The API key is optional for a factory and for most services. Without one, the SDK reads the `API_KEY` environment variable, and after that the older `API_KEY_NL` and `API_KEY_BE`. A factory without any key throws an `InvalidArgumentException`. A service creates its client at the first request, so the first request throws that exception, not the constructor. `ApiKeyService` and `ShipmentTrackTraceService` have a required API key argument.
+The API key is optional for a factory and for most services. Without one, the SDK reads the `API_KEY` environment variable. `API_KEY_NL` and `API_KEY_BE` are deprecated: the SDK reads them only when `API_KEY` is not set, and then triggers a deprecation warning. A factory without any key throws an `InvalidArgumentException`. A service creates its client at the first request, so the first request throws that exception, not the constructor. `ApiKeyService` and `ShipmentTrackTraceService` have a required API key argument.
 
 ## Services
 
@@ -45,6 +45,8 @@ The API key is optional for a factory and for most services. Without one, the SD
 | `CarrierContractDefinitionsService` | Fetch everything each carrier can offer an account, across all its contracts |
 | `ApiMapperService` | Convert carrier, delivery type and package type values between different endpoint definitions |
 | `ConnectService` | Connect a shop with MyParcel Connect and keep its access token usable |
+
+To search and validate addresses, use the client of `AddressApiFactory`: see [Search and validate addresses](#search-and-validate-addresses).
 
 ## Create a shipment
 
@@ -296,6 +298,89 @@ $principal = $service->getPrincipal();
 `isValid()` returns `false` only for a 401. Another error, such as a network error, says nothing about the key, so `isValid()` throws it.
 
 Use this in a settings screen, so a merchant learns that a key is wrong before the first shipment fails.
+
+## Search and validate addresses
+
+`AddressApiFactory::make()` returns a client for the [Address API](../api/address.md). Use it to complete an address while a customer types, or to check an address before you create a shipment.
+
+`make()` takes the API key, the host, the user agent, extra headers and your own Symfony `HttpClientInterface`. All arguments are optional.
+
+### Search addresses
+
+`getAddress()` returns a list of addresses. The query parameters depend on the country. Pass each value as a string, except `limit`. For `countryCode`, use the `value` of the generated enum `Alpha2CountryCode`.
+
+#### Netherlands only
+
+Search with the postal code and the house number:
+
+```php
+use MyParcelNL\Sdk\Client\Generated\Jane\AddressApi\Model\Alpha2CountryCode;
+use MyParcelNL\Sdk\Services\AddressApi\AddressApiFactory;
+
+$client = AddressApiFactory::make('your-api-key');
+
+$response = $client->getAddress(queryParameters: [
+    'countryCode' => Alpha2CountryCode::Nl->value,
+    'postalCode'  => '2132JE',
+    'houseNumber' => '31',
+    'limit'       => 10,
+]);
+
+foreach ($response->results as $address) {
+    echo $address->street . ' ' . ($address->houseNumber ?? '') . ', ' . $address->city;
+}
+```
+
+To search for one addition, such as an apartment, add `houseNumberSuffix`. Without a `limit`, the client sends a limit of 5.
+
+#### All other countries
+
+Pass the address as text in `query`. The API ignores `postalCode`, `houseNumber` and `houseNumberSuffix`:
+
+```php
+use MyParcelNL\Sdk\Client\Generated\Jane\AddressApi\Model\Alpha2CountryCode;
+
+$response = $client->getAddress(queryParameters: [
+    'countryCode' => Alpha2CountryCode::Be->value,
+    'query'       => 'Meir 1, Antwerpen',
+]);
+```
+
+#### Read the results
+
+The class of a result depends on the country:
+
+| Country | Class | Addition to the house number |
+| --- | --- | --- |
+| Belgium | `AddressOneOf0` | `boxNumber` |
+| Every other country | `AddressOneOf1` | `houseNumberSuffix` |
+| Netherlands | `AddressOneOf2` | `houseNumberSuffix` |
+
+An address does not always have a `houseNumber`, an addition, a `municipality`, a `latitude` or a `longitude`. Outside the Netherlands and Belgium, the `postalCode` can be missing too. Read these properties with `??`, as the example does.
+
+### Validate an address
+
+`getValidate()` checks one address. `countryCode` is required, and a Dutch address also needs a `houseNumber`:
+
+```php
+use MyParcelNL\Sdk\Client\Generated\Jane\AddressApi\Model\Alpha2CountryCode;
+
+$result = $client->getValidate(queryParameters: [
+    'countryCode' => Alpha2CountryCode::Nl->value,
+    'postalCode'  => '2132JE',
+    'houseNumber' => '31',
+]);
+
+$isValid = $result->valid;
+```
+
+The API checks the format of the address and if the address exists. To check only the format, add `'validationType' => 'FORMAT'`.
+
+### Handle address errors
+
+For an error response, both methods throw an exception that implements `MyParcelNL\Sdk\Client\Generated\Jane\AddressApi\Exception\ApiException`. An API key that is not valid gives an `UnauthorizedException`, and a query that the API does not accept gives a `BadRequestException`. When the API does not answer, they throw a Symfony `TransportExceptionInterface`.
+
+The client checks the names and the types of the query parameters before it sends the request. For a missing `countryCode` in `getValidate()`, an unknown name or a wrong type, it throws an `InvalidArgumentException`.
 
 ## Carrier capabilities
 
