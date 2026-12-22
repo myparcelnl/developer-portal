@@ -352,9 +352,9 @@ The class of a result depends on the country:
 
 | Country | Class | Addition to the house number |
 | --- | --- | --- |
-| Belgium | `AddressOneOf0` | `boxNumber` |
-| Every other country | `AddressOneOf1` | `houseNumberSuffix` |
-| Netherlands | `AddressOneOf2` | `houseNumberSuffix` |
+| Belgium | `AddressBelgium` | `boxNumber` |
+| Every other country | `AddressInternational` | `houseNumberSuffix` |
+| Netherlands | `AddressNetherlands` | `houseNumberSuffix` |
 
 An address does not always have a `houseNumber`, an addition, a `municipality`, a `latitude` or a `longitude`. Outside the Netherlands and Belgium, the `postalCode` can be missing too. Read these properties with `??`, as the example does.
 
