@@ -12,7 +12,7 @@ De quoi expédier votre première vraie commande dès aujourd'hui. Pour une conf
 
 1. **Compte.** Vous n'avez pas encore de compte MyParcel ? Créez-en un sur [myparcel.nl/register](https://www.myparcel.nl/register).
 2. **Copier la clé API.** Connectez-vous à [backoffice.myparcel.nl](https://backoffice.myparcel.nl) → *Paramètres de la boutique → Intégration* → copiez la clé API.
-3. **Installer le plugin.** Téléchargez le ZIP de la release depuis [github.com/myparcelnl/prestashop/releases](https://github.com/myparcelnl/prestashop/releases). Dans PrestaShop : **Modules → Gestionnaire de modules → Charger un module** → glissez le ZIP.
+3. **Installer le plugin.** Vérifiez dans [§2](#2-installer-le-plugin) quelle version convient à votre boutique et téléchargez son ZIP depuis [github.com/myparcelnl/prestashop/releases](https://github.com/myparcelnl/prestashop/releases). Dans PrestaShop : **Modules → Gestionnaire de modules → Charger un module** → glissez le ZIP.
 4. **Connecter le plugin.** Après l'installation, recherchez `myparcel`, cliquez sur **Configurer**, collez votre clé API sous *Modifier la clé API* et cliquez sur **Enregistrer**. Le badge de statut en haut doit afficher *Connecté à MyParcel*.
 5. **Premier label.** Ouvrez une commande payée, allez au bloc MyParcel en bas, cliquez sur **Exporter** puis sur **Imprimer le label**. Votre PDF sort.
 
@@ -45,15 +45,28 @@ Avant de commencer dans PrestaShop, réglez quatre choses dans votre back-office
 
 ## 2 · Installer le plugin
 ::: warning Prérequis de version
-Le plugin fonctionne sur **PrestaShop 1.7.8 à 9.x** avec **PHP 7.4+**, jusqu'à PHP 8.5 inclus. PrestaShop 9 est pris en charge à partir de la version 5.2.0 du plugin, y compris sa commande Hummingbird.
+Vos versions de PrestaShop et de PHP déterminent la version du plugin que vous pouvez utiliser :
+
+| Plugin | PrestaShop | PHP |
+| --- | --- | --- |
+| Version 6 | 9.x (fortement recommandé), ou 8.2.x sans garantie de prise en charge complète | 8.3 ou supérieur |
+| Version 5 | 1.7.8 à 9.x. PrestaShop 9, y compris sa commande Hummingbird, nécessite la version 5.2.0 ou supérieure | 7.4 à 8.5 |
+
+La version 6 reçoit les dernières fonctionnalités. La version 5 ne reçoit plus que les corrections critiques et les correctifs de sécurité.
+
+PrestaShop ne prend pas officiellement en charge PHP 8.3 sur PrestaShop 8.2. Le plugin fonctionne avec cette combinaison, mais d'autres modules peuvent cesser de fonctionner, et nous ne pouvons pas résoudre chaque problème. Testez d'abord votre boutique avec PHP 8.3.
+
+Vous passez de la version 5 à la version 6 ? Passez d'abord votre boutique à PHP 8.3 ou supérieur, puis chargez la version 6. Vous utilisez une version de PrestaShop inférieure à 8.2 ? Restez sur la version 5.
 :::
 
-1. Téléchargez le ZIP de la release depuis [github.com/myparcelnl/prestashop/releases](https://github.com/myparcelnl/prestashop/releases).
+1. Téléchargez le ZIP de la version qui convient à votre boutique depuis [github.com/myparcelnl/prestashop/releases](https://github.com/myparcelnl/prestashop/releases).
 2. **Modules → Gestionnaire de modules → Charger un module** → glissez le ZIP.
 3. Attendez la fin de l'installation, recherchez `myparcel` et cliquez sur **Configurer**.
 
 ::: details L'installation échoue avec « Pdk instance must be set to use facades »
-Supprimez complètement les anciens modules MyParcel (y compris les tables de la base de données via *Gestionnaire de modules → Désinstaller*). Faites d'abord une sauvegarde de la base de données, puis videz manuellement les tables commençant par `ps_myparcelnl_` et réinstallez la [dernière release](https://github.com/myparcelnl/prestashop/releases/latest).
+**Vérifiez d'abord votre version de PHP.** La version 6 affiche ce message si vous la chargez par-dessus la version 5 avec une version de PHP inférieure à 8.3. Passez votre boutique à PHP 8.3 ou supérieur, chargez de nouveau le plugin et activez le module dans le Gestionnaire de modules. Vos réglages et vos envois sont conservés. Avec une version de PrestaShop inférieure à 8.2, utilisez la version 5.
+
+Votre version de PHP était déjà correcte ? Supprimez complètement les anciens modules MyParcel (y compris les tables de la base de données via *Gestionnaire de modules → Désinstaller*). Faites d'abord une sauvegarde de la base de données, puis videz manuellement les tables commençant par `ps_myparcelnl_` et réinstallez la [version qui convient à votre boutique](https://github.com/myparcelnl/prestashop/releases).
 :::
 
 ## Canal de vente via le MyParcel Backoffice
@@ -399,7 +412,8 @@ Quelque chose ne se comporte pas comme prévu ? Parcourez ce tableau de haut en 
 | --- | --- |
 | **Checkout : « Aucun transporteur disponible »** | Les transporteurs PrestaShop sont-ils liés à une zone d'expédition avec des prix pour l'adresse de livraison ? Allez dans *Expédition → Transporteurs*. Ce n'est qu'ensuite que les options de livraison MyParcel apparaissent. |
 | **Aucune option de livraison visible** | (1) [§8](#8-rglages-checkout) : *Afficher les options de livraison* activé ? (2) [§9](#9-rglages-transporteurs) : au moins un transporteur avec *Activer les options de livraison* activé ? |
-| **L'installation échoue, *« Pdk instance must be set to use facades »*** | Supprimez complètement les anciens modules MyParcel (y compris les tables de la base de données `ps_myparcelnl_*`) et réinstallez la [dernière release](https://github.com/myparcelnl/prestashop/releases/latest). |
+| **L'installation échoue : *« The module is invalid and cannot be loaded »*** | Vérifiez votre version de PHP. La version 6 nécessite PHP 8.3 ou supérieur, voir [§2](#2-installer-le-plugin). |
+| **L'installation échoue : *« Pdk instance must be set to use facades »*** | Vérifiez votre version de PHP : la version 6 nécessite PHP 8.3 ou supérieur. [§2](#2-installer-le-plugin) décrit la marche à suivre et comment conserver vos données. |
 | **Erreur de province : *« state must be at most 2 characters »*** | Le pack de langue NL crée les provinces sous la forme `NL-LI` (4 caractères). Dans *International → Localisation → Provinces*, changez les codes iso en 2 caractères. Voir [issue #509](https://github.com/myparcelnl/prestashop/issues/509). |
 | **« Invalid API key » alors que la connexion fonctionne** | Fermez complètement la config du plugin et rouvrez-la. Si le problème persiste : copiez à nouveau la clé depuis *backoffice.myparcel.nl → Paramètres de la boutique → Intégration*. |
 | **Les réglages PostNL ne sont pas enregistrés** | Cliquez sur **Enregistrer** en bas de chaque onglet avant de changer. Sinon, vérifiez les *Options de débogage* pour les messages d'erreur. |

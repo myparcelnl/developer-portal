@@ -12,7 +12,7 @@ Sufficiente per spedire oggi stesso il tuo primo ordine reale. Per configurazion
 
 1. **Account.** Non hai ancora un account MyParcel? Creane uno su [myparcel.nl/register](https://www.myparcel.nl/register).
 2. **Copia API key.** Accedi a [backoffice.myparcel.nl](https://backoffice.myparcel.nl) → *Impostazioni shop → Integrazione* → copia l'API key.
-3. **Installa il plugin.** Scarica lo ZIP della release da [github.com/myparcelnl/prestashop/releases](https://github.com/myparcelnl/prestashop/releases). In PrestaShop: **Moduli → Module manager → Carica un modulo** → trascina lo ZIP.
+3. **Installa il plugin.** Controlla in [§2](#2-installare-il-plugin) quale versione è adatta al tuo shop e scarica il suo ZIP da [github.com/myparcelnl/prestashop/releases](https://github.com/myparcelnl/prestashop/releases). In PrestaShop: **Moduli → Module manager → Carica un modulo** → trascina lo ZIP.
 4. **Collega il plugin.** Dopo l'installazione cerca `myparcel`, clicca **Configura**, incolla la tua API key sotto *Modifica API key* e clicca **Salva**. Il badge di stato in alto deve mostrare *Collegato a MyParcel*.
 5. **Prima etichetta.** Apri un ordine pagato, vai al blocco MyParcel in fondo, clicca **Esporta** e poi **Stampa etichetta**. Il tuo PDF esce subito.
 
@@ -45,15 +45,28 @@ Prima di iniziare in PrestaShop, sistema quattro cose nel tuo backoffice MyParce
 
 ## 2 · Installare il plugin
 ::: warning Requisiti di versione
-Il plugin funziona su **PrestaShop 1.7.8 fino a 9.x** con **PHP 7.4+**, fino a PHP 8.5 incluso. PrestaShop 9 è supportato dalla versione plugin 5.2.0, compreso il checkout Hummingbird.
+Le tue versioni di PrestaShop e PHP determinano quale versione del plugin puoi usare:
+
+| Plugin | PrestaShop | PHP |
+| --- | --- | --- |
+| Versione 6 | 9.x (fortemente consigliato), oppure 8.2.x senza garanzia di supporto completo | 8.3 o superiore |
+| Versione 5 | 1.7.8 fino a 9.x. PrestaShop 9, compreso il checkout Hummingbird, richiede la versione 5.2.0 o superiore | 7.4 fino a 8.5 |
+
+La versione 6 riceve le funzionalità più recenti. La versione 5 riceve solo correzioni critiche e patch di sicurezza.
+
+PrestaShop non supporta ufficialmente PHP 8.3 su PrestaShop 8.2. Il plugin funziona con questa combinazione, ma altri moduli possono smettere di funzionare e non possiamo risolvere ogni problema. Prova prima il tuo shop con PHP 8.3.
+
+Passi dalla versione 5 alla versione 6? Imposta prima il tuo shop su PHP 8.3 o superiore, poi carica la versione 6. Usi una versione di PrestaShop inferiore a 8.2? Resta sulla versione 5.
 :::
 
-1. Scarica lo ZIP della release da [github.com/myparcelnl/prestashop/releases](https://github.com/myparcelnl/prestashop/releases).
+1. Scarica lo ZIP della versione adatta al tuo shop da [github.com/myparcelnl/prestashop/releases](https://github.com/myparcelnl/prestashop/releases).
 2. **Moduli → Module manager → Carica un modulo** → trascina lo ZIP.
 3. Aspetta che l'installazione sia finita, cerca `myparcel` e clicca **Configura**.
 
 ::: details Installazione fallita con "Pdk instance must be set to use facades"
-Rimuovi completamente i moduli MyParcel precedenti (incluse le tabelle del database tramite *Module Manager → Disinstalla*). Fai prima un backup del database, svuota poi manualmente le tabelle che iniziano con `ps_myparcelnl_` e installa di nuovo l'[ultima release](https://github.com/myparcelnl/prestashop/releases/latest).
+**Controlla prima la tua versione PHP.** La versione 6 mostra questo messaggio quando la carichi sopra la versione 5 con una versione PHP inferiore a 8.3. Imposta il tuo shop su PHP 8.3 o superiore, carica di nuovo il plugin e attiva il modulo nel Module manager. Le impostazioni e le spedizioni vengono mantenute. Con una versione di PrestaShop inferiore a 8.2, usa la versione 5.
+
+La tua versione PHP era già corretta? Rimuovi completamente i moduli MyParcel precedenti (incluse le tabelle del database tramite *Module Manager → Disinstalla*). Fai prima un backup del database, svuota poi manualmente le tabelle che iniziano con `ps_myparcelnl_` e installa di nuovo la [versione adatta al tuo shop](https://github.com/myparcelnl/prestashop/releases).
 :::
 
 ## Canale di vendita tramite il Backoffice MyParcel
@@ -399,7 +412,8 @@ Qualcosa non funziona come previsto? Scorri questa tabella dall'alto in basso: t
 | --- | --- |
 | **Checkout: "Nessun vettore disponibile"** | Vettori PrestaShop collegati a una zona di spedizione con prezzi per l'indirizzo di consegna? Vai a *Spedizione → Vettori*. Solo dopo appaiono le opzioni di consegna MyParcel. |
 | **Nessuna opzione di consegna visibile** | (1) [§8](#8-impostazioni-checkout): *Mostrare opzioni di consegna* on? (2) [§9](#9-impostazioni-vettori): almeno un vettore con *Attiva opzioni di consegna* on? |
-| **Installazione fallita: *"Pdk instance must be set to use facades"*** | Rimuovi completamente i moduli MyParcel più vecchi (incl. tabelle database `ps_myparcelnl_*`) e installa di nuovo l'[ultima release](https://github.com/myparcelnl/prestashop/releases/latest). |
+| **Installazione fallita: *"The module is invalid and cannot be loaded"*** | Controlla la tua versione PHP. La versione 6 richiede PHP 8.3 o superiore, vedi [§2](#2-installare-il-plugin). |
+| **Installazione fallita: *"Pdk instance must be set to use facades"*** | Controlla la tua versione PHP: la versione 6 richiede PHP 8.3 o superiore. [§2](#2-installare-il-plugin) descrive cosa fare e come mantenere i tuoi dati. |
 | **Errore provincia: *"state must be at most 2 characters"*** | Il pacchetto lingua NL crea province come `NL-LI` (4 caratteri). Modifica in *Internazionale → Località → Province* i codici iso a 2 caratteri. Vedi [issue #509](https://github.com/myparcelnl/prestashop/issues/509). |
 | **"Invalid API key" mentre il collegamento funziona** | Chiudi completamente la config plugin e riapri. Se persiste: ricopia la key da *backoffice.myparcel.nl → Impostazioni shop → Integrazione*. |
 | **Le impostazioni PostNL non vengono salvate** | Clicca **Salva** in fondo a ogni tab prima di cambiare. Altrimenti controlla *Opzioni di debug* per messaggi di errore. |

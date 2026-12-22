@@ -12,7 +12,7 @@ Genoeg om vandaag je eerste echte order te versturen. Dieper configureren doe je
 
 1. **Account.** Heb je nog geen MyParcel-account? Maak er een aan via [myparcel.nl/register](https://www.myparcel.nl/register).
 2. **API-key kopiëren.** Log in op [backoffice.myparcel.nl](https://backoffice.myparcel.nl) → *Shopinstellingen → Integratie* → kopieer de API-key.
-3. **Plugin installeren.** Download de release-ZIP via [github.com/myparcelnl/prestashop/releases](https://github.com/myparcelnl/prestashop/releases). In PrestaShop: **Modules → Module manager → Upload een module** → ZIP slepen.
+3. **Plugin installeren.** Bekijk in [§2](#2-plugin-installeren) welke versie bij je shop past en download de release-ZIP via [github.com/myparcelnl/prestashop/releases](https://github.com/myparcelnl/prestashop/releases). In PrestaShop: **Modules → Module manager → Upload een module** → ZIP slepen.
 4. **Plugin koppelen.** Zoek na installatie op `myparcel`, klik **Configureer**, plak je API-key onder *API key wijzigen* en klik **Opslaan**. De status-badge bovenaan moet *Gekoppeld met MyParcel* tonen.
 5. **Eerste label.** Open een betaalde order, ga naar het MyParcel-blok onderaan, klik **Exporteren** en daarna **Print label**. Je PDF rolt eruit.
 
@@ -45,15 +45,28 @@ Voordat je in PrestaShop begint, regel je vier dingen in je MyParcel-backoffice:
 
 ## 2 · Plugin installeren
 ::: warning Versie-eisen
-De plugin werkt op **PrestaShop 1.7.8 t/m 9.x** met **PHP 7.4+**, tot en met PHP 8.5. PrestaShop 9 wordt ondersteund vanaf plugin-versie 5.2.0, inclusief de Hummingbird-checkout.
+Welke versie van de plugin je kunt gebruiken, hangt af van je PrestaShop- en PHP-versie:
+
+| Plugin | PrestaShop | PHP |
+| --- | --- | --- |
+| Versie 6 | 9.x (sterk aanbevolen), of 8.2.x met best-effort support | 8.3 of hoger |
+| Versie 5 | 1.7.8 t/m 9.x. Voor PrestaShop 9, inclusief de Hummingbird-checkout, heb je versie 5.2.0 of hoger nodig | 7.4 t/m 8.5 |
+
+Versie 6 krijgt de nieuwste functies. Versie 5 krijgt alleen nog kritieke fixes en beveiligingsupdates.
+
+PrestaShop ondersteunt PHP 8.3 niet officieel op PrestaShop 8.2. De plugin werkt erop, maar andere modules kunnen stoppen met werken, en we kunnen niet elk probleem oplossen. Test je shop eerst op PHP 8.3.
+
+Wil je van versie 5 naar versie 6? Zet je shop eerst op PHP 8.3 of hoger en upload daarna versie 6. Gebruik je een PrestaShop-versie onder 8.2? Blijf dan op versie 5.
 :::
 
-1. Download de release-ZIP via [github.com/myparcelnl/prestashop/releases](https://github.com/myparcelnl/prestashop/releases).
+1. Download de release-ZIP van de versie die bij je shop past via [github.com/myparcelnl/prestashop/releases](https://github.com/myparcelnl/prestashop/releases).
 2. **Modules → Module manager → Upload een module** → sleep de ZIP.
 3. Wacht tot installatie klaar is, zoek op `myparcel` en klik **Configureer**.
 
 ::: details Installatie mislukt met "Pdk instance must be set to use facades"
-Verwijder eerdere MyParcel-modules volledig (inclusief database-tabellen via *Module Manager → Verwijderen*). Maak eerst een database-backup, leeg dan handmatig tabellen die met `ps_myparcelnl_` beginnen en installeer de [laatste release](https://github.com/myparcelnl/prestashop/releases/latest) opnieuw.
+**Controleer eerst je PHP-versie.** Versie 6 geeft deze melding als je hem over versie 5 uploadt op een PHP-versie onder 8.3. Zet je shop op PHP 8.3 of hoger, upload de plugin opnieuw en schakel de module in via de Module manager. Je instellingen en zendingen blijven bewaard. Gebruik op een PrestaShop-versie onder 8.2 versie 5.
+
+Was je PHP-versie al goed? Verwijder eerdere MyParcel-modules volledig (inclusief database-tabellen via *Module Manager → Verwijderen*). Maak eerst een database-backup, leeg dan handmatig tabellen die met `ps_myparcelnl_` beginnen en installeer de [versie die bij je shop past](https://github.com/myparcelnl/prestashop/releases) opnieuw.
 :::
 
 ## Sales channel via de MyParcel Backoffice
@@ -399,7 +412,8 @@ Werkt iets niet zoals verwacht? Loop deze tabel van boven naar onder door: drie 
 | --- | --- |
 | **Checkout: "Geen vervoerders beschikbaar"** | PrestaShop-vervoerders gekoppeld aan een verzendzone met prijzen voor het bezorgadres? Ga naar *Verzending → Vervoerders*. Pas daarna verschijnen MyParcel-bezorgopties. |
 | **Geen bezorgopties zichtbaar** | (1) [§8](#8-settings-checkout): *Bezorgopties tonen* aan? (2) [§9](#9-settings-vervoerders): minstens één vervoerder met *Bezorgopties inschakelen* aan? |
-| **Installatie mislukt: *"Pdk instance must be set to use facades"*** | Verwijder oudere MyParcel-modules volledig (incl. database-tabellen `ps_myparcelnl_*`) en installeer de [laatste release](https://github.com/myparcelnl/prestashop/releases/latest) opnieuw. |
+| **Installatie mislukt: *"The module is invalid and cannot be loaded"*** | Controleer je PHP-versie. Versie 6 heeft PHP 8.3 of hoger nodig, zie [§2](#2-plugin-installeren). |
+| **Installatie mislukt: *"Pdk instance must be set to use facades"*** | Controleer je PHP-versie: versie 6 heeft PHP 8.3 of hoger nodig. In [§2](#2-plugin-installeren) staat wat je doet, en hoe je je gegevens behoudt. |
 | **Provincie-fout: *"state must be at most 2 characters"*** | NL-taalpakket maakt provincies als `NL-LI` (4 tekens). Pas in *Internationaal → Locaties → Provincies* de iso-codes naar 2 tekens. Zie [issue #509](https://github.com/myparcelnl/prestashop/issues/509). |
 | **"Invalid API key" terwijl koppeling werkt** | Sluit plugin-config volledig en open opnieuw. Bij blijvende problemen: kopieer de key opnieuw uit *backoffice.myparcel.nl → Shopinstellingen → Integratie*. |
 | **PostNL-instellingen worden niet opgeslagen** | Klik **Opslaan** onderaan élke tab vóór je wisselt. Check anders *Debugopties* op foutmeldingen. |
