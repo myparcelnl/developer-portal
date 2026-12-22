@@ -12,7 +12,7 @@ Enough to ship your first real order today. For deeper configuration, see [Looki
 
 1. **Account.** Don't have a MyParcel account yet? Create one at [myparcel.nl/register](https://www.myparcel.nl/register).
 2. **Copy the API key.** Log in to [backoffice.myparcel.nl](https://backoffice.myparcel.nl) → *Shop settings → Integration* → copy the API key.
-3. **Install the plugin.** In WordPress: **Plugins → Add new plugin** → search *MyParcel* → **Install now** → **Activate**.
+3. **Install the plugin.** Check which version fits your shop in [§2](#2-installing-the-plugin). In WordPress: **Plugins → Add new plugin** → search *MyParcel* → **Install now** → **Activate**.
 4. **Connect the plugin.** Open **WooCommerce → MyParcel**, click **Change API key**, paste the key and click **Save**. The status badge should show *Connected to MyParcel*.
 5. **First label.** Open a paid order, scroll to the MyParcel block and click **Export and print**. Your PDF label rolls out.
 
@@ -45,13 +45,28 @@ Before you start in WooCommerce, take care of four things in your MyParcel backo
 4. **Import order information** (optional): turn on if you want to use [order mode](#5-settings-orders).
 
 ## 2 · Installing the plugin
+::: warning Version requirements
+Which version of the plugin you can use depends on your PHP, WordPress and WooCommerce versions:
+
+| Plugin | PHP | WordPress | WooCommerce |
+| --- | --- | --- | --- |
+| Version 7 | 8.3 through 8.6 | 6.8 or higher | 5.0.0 or higher |
+| Version 6 | 7.4 through 8.5 | 5.2 or higher | 5.0.0 or higher |
+
+Version 7 gets the latest features. Version 6 gets only critical fixes and security patches.
+
+The WordPress plugin store can offer an older version. Does it not offer the version that fits your shop? Download that version from [github.com/myparcelnl/woocommerce/releases](https://github.com/myparcelnl/woocommerce/releases) and install it manually.
+
+To upgrade from version 6 to version 7, set your shop to PHP 8.3 or higher and WordPress 6.8 or higher first, then install version 7. Is that not possible yet? Stay on version 6.
+:::
+
 1. In the WordPress admin: **Plugins → Add new plugin**.
 2. Search *MyParcel*.
 3. Find *WooCommerce MyParcel* and click **Install now**, then **Activate**.
 4. A new menu item **WooCommerce → MyParcel** appears.
 
 ::: details Prefer to install manually?
-Download the release ZIP from [github.com/myparcelnl/woocommerce/releases](https://github.com/myparcelnl/woocommerce/releases) and upload it via **Plugins → Add new plugin → Upload plugin**.
+Download the release ZIP of the version that fits your shop from [github.com/myparcelnl/woocommerce/releases](https://github.com/myparcelnl/woocommerce/releases) and upload it via **Plugins → Add new plugin → Upload plugin**.
 :::
 
 ## Sales channel via the MyParcel Backoffice
@@ -457,7 +472,8 @@ Something not behaving as expected? Run through this table top to bottom: three 
 
 | Symptom | What to check |
 | --- | --- |
-| **No status badge or *Not connected*** | (1) Plugin activated? (2) WooCommerce 7.0+ and PHP 8.1+? (*WooCommerce → Status*) (3) Server, LiteSpeed/Redis and browser cache cleared? |
+| **No status badge or *Not connected*** | (1) Plugin activated? (2) Do your PHP, WordPress and WooCommerce versions fit the plugin? See [§2](#2-installing-the-plugin) and *WooCommerce → Status*. (3) Server, LiteSpeed/Redis and browser cache cleared? |
+| **WordPress does not install or activate the plugin and says that your PHP or WordPress version is too low** | Check your PHP and WordPress versions. Version 7 needs PHP 8.3 or higher and WordPress 6.8 or higher, see [§2](#2-installing-the-plugin). |
 | **Widget doesn't appear at checkout** | (1) [§8](#8-settings-checkout): *Show delivery options* on? (2) Each shipping method linked to a package type? (3) Standard shortcode checkout (`[woocommerce_checkout]`)? (4) JS error in browser console (F12)? |
 | **Labels are not created** | (1) Status badge still green? (2) Order has a shipping + customer address? (3) Shipping method present (local pickup doesn't count)? (4) Product weight filled in? (5) Error message on the shipment in the MyParcel backoffice? |
 | **Track & Trace not in the email** | (1) [§5](#5-settings-orders): *Track & Trace in email* on? (2) Order already exported? Without a barcode there's no link. (3) Mail sent? (*WooCommerce → Status → Logs*) (4) Customer's spam folder? |

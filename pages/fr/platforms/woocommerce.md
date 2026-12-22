@@ -12,7 +12,7 @@ De quoi expédier votre première vraie commande dès aujourd'hui. Pour une conf
 
 1. **Compte.** Vous n'avez pas encore de compte MyParcel ? Créez-en un sur [myparcel.nl/register](https://www.myparcel.nl/register).
 2. **Copier la clé API.** Connectez-vous sur [backoffice.myparcel.nl](https://backoffice.myparcel.nl) → *Réglages de la boutique → Intégration* → copiez la clé API.
-3. **Installer le plugin.** Dans WordPress : **Extensions → Ajouter une extension** → recherchez *MyParcel* → **Installer** → **Activer**.
+3. **Installer le plugin.** Vérifiez dans [§2](#2-installer-le-plugin) quelle version convient à votre boutique. Dans WordPress : **Extensions → Ajouter une extension** → recherchez *MyParcel* → **Installer** → **Activer**.
 4. **Connecter le plugin.** Ouvrez **WooCommerce → MyParcel**, cliquez sur **Modifier la clé API**, collez la clé et cliquez sur **Enregistrer**. Le badge de statut doit afficher *Connecté à MyParcel*.
 5. **Première étiquette.** Ouvrez une commande payée, faites défiler jusqu'au bloc MyParcel et cliquez sur **Exporter et imprimer**. Votre étiquette PDF se génère.
 
@@ -45,13 +45,28 @@ Avant de commencer dans WooCommerce, réglez quatre choses dans votre backoffice
 4. **Importer les informations de commande** (facultatif), activez si vous voulez utiliser le [mode commande](#5-rglages-commandes).
 
 ## 2 · Installer le plugin
+::: warning Prérequis de version
+Vos versions de PHP, de WordPress et de WooCommerce déterminent la version du plugin que vous pouvez utiliser :
+
+| Plugin | PHP | WordPress | WooCommerce |
+| --- | --- | --- | --- |
+| Version 7 | 8.3 à 8.6 | 6.8 ou supérieur | 5.0.0 ou supérieur |
+| Version 6 | 7.4 à 8.5 | 5.2 ou supérieur | 5.0.0 ou supérieur |
+
+La version 7 reçoit les dernières fonctionnalités. La version 6 ne reçoit plus que les corrections critiques et les correctifs de sécurité.
+
+Le répertoire d'extensions de WordPress peut proposer une version plus ancienne. La version qui convient à votre boutique n'y figure pas ? Téléchargez-la depuis [github.com/myparcelnl/woocommerce/releases](https://github.com/myparcelnl/woocommerce/releases) et installez-la manuellement.
+
+Vous passez de la version 6 à la version 7 ? Passez d'abord votre boutique à PHP 8.3 ou supérieur et à WordPress 6.8 ou supérieur, puis installez la version 7. Ce n'est pas encore possible ? Restez sur la version 6.
+:::
+
 1. Dans l'administration WordPress : **Extensions → Ajouter une extension**.
 2. Recherchez *MyParcel*.
 3. Repérez *WooCommerce MyParcel* et cliquez sur **Installer**, puis **Activer**.
 4. Un nouvel élément de menu **WooCommerce → MyParcel** apparaît.
 
 ::: details Vous préférez installer manuellement ?
-Téléchargez le ZIP de la version sur [github.com/myparcelnl/woocommerce/releases](https://github.com/myparcelnl/woocommerce/releases) et téléversez-le via **Extensions → Ajouter une extension → Téléverser une extension**.
+Téléchargez le ZIP de la version qui convient à votre boutique depuis [github.com/myparcelnl/woocommerce/releases](https://github.com/myparcelnl/woocommerce/releases) et téléversez-le via **Extensions → Ajouter une extension → Téléverser une extension**.
 :::
 
 ## Canal de vente via le MyParcel Backoffice
@@ -457,7 +472,8 @@ Quelque chose ne se comporte pas comme prévu ? Parcourez ce tableau de haut en 
 
 | Symptôme | Que vérifier |
 | --- | --- |
-| **Aucun badge de statut ou *Non connecté*** | (1) Plugin activé ? (2) WooCommerce 7.0+ et PHP 8.1+ ? (*WooCommerce → Statut*) (3) Cache serveur, LiteSpeed/Redis et navigateur vidés ? |
+| **Aucun badge de statut ou *Non connecté*** | (1) Plugin activé ? (2) Vos versions de PHP, de WordPress et de WooCommerce conviennent-elles au plugin ? Voir [§2](#2-installer-le-plugin) et *WooCommerce → Statut*. (3) Cache serveur, LiteSpeed/Redis et navigateur vidés ? |
+| **WordPress n'installe pas ou n'active pas le plugin et indique que votre version de PHP ou de WordPress est trop ancienne** | Vérifiez vos versions de PHP et de WordPress. La version 7 nécessite PHP 8.3 ou supérieur et WordPress 6.8 ou supérieur, voir [§2](#2-installer-le-plugin). |
 | **Le widget n'apparaît pas lors de la commande** | (1) [§8](#8-rglages-checkout) : *Afficher les options de livraison* activé ? (2) Chaque méthode d'expédition associée à un type de colis ? (3) Commande shortcode standard (`[woocommerce_checkout]`) ? (4) Erreur JS dans la console du navigateur (F12) ? |
 | **Les étiquettes ne sont pas créées** | (1) Badge de statut toujours vert ? (2) La commande a-t-elle une adresse d'expédition + client ? (3) Méthode d'expédition présente (le retrait local ne compte pas) ? (4) Poids du produit renseigné ? (5) Message d'erreur sur l'envoi dans le backoffice MyParcel ? |
 | **Track & Trace pas dans l'e-mail** | (1) [§5](#5-rglages-commandes) : *Track & Trace dans l'e-mail* activé ? (2) Commande déjà exportée ? Sans code-barres, pas de lien. (3) Mail envoyé ? (*WooCommerce → Statut → Journaux*) (4) Dossier spam du client ? |
