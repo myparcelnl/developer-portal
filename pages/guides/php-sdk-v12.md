@@ -201,21 +201,21 @@ The account also needs a subscription with direct printing. Without it, the API 
 
 ### List printer groups
 
-`PrintingApiFactory::make()` returns a client for the [Printing API](../api/printing.md). Use `getPrinterGroup()` to read the ID of a printer group, for example to let a merchant choose one in a settings screen. It returns every printer group that the API key has access to:
+`PrintingApiFactory::make()` returns a client for the [Printing API](../api/printing.md). Use `getPrinterGroups()` to read the ID of a printer group, for example to let a merchant choose one in a settings screen. It returns every printer group that the API key has access to:
 
 ```php
 use MyParcelNL\Sdk\Services\PrintingApi\PrintingApiFactory;
 
 $client = PrintingApiFactory::make('your-api-key');
 
-foreach ($client->getPrinterGroup()->results as $printerGroup) {
+foreach ($client->getPrinterGroups()->results as $printerGroup) {
     echo $printerGroup->id . ' ' . $printerGroup->name;
 }
 ```
 
 `make()` also takes the host, the user agent, extra headers, and your own Symfony `HttpClientInterface`. All arguments are optional.
 
-For an error response, `getPrinterGroup()` throws an exception that implements `MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Exception\ApiException`. An API key that is not valid gives an `UnauthorizedException`. When the API does not answer, it throws a Symfony `TransportExceptionInterface`.
+For an error response, `getPrinterGroups()` throws an exception that implements `MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Exception\ApiException`. An API key that is not valid gives an `UnauthorizedException`. When the API does not answer, it throws a Symfony `TransportExceptionInterface`.
 
 With an API key, the Printing API accepts only this call. The calls that set up printer groups are only available in the Backoffice.
 
