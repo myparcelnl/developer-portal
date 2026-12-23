@@ -149,7 +149,7 @@ $shipments = $query->query([
 - A value can be an enum case, such as `RefTypesCarrier::Postnl`, or a boolean. The SDK converts it to the value that the API expects.
 - `carrier_id`, `package_type`, `shipment_type`, `shop_id` and `status` also take a list of integers, such as `[1, 2]`. An empty list for one of these keys leaves the filter out.
 - A key with a `null` value or an empty string leaves the filter out.
-- `query()` throws an `InvalidArgumentException` for a key that `GET /shipments` does not have, and for a type that the API specification does not allow, such as `'hidden' => 1`.
+- `query()` throws an `InvalidArgumentException` for a key that `GET /shipments` does not have, and for a type that the API specification does not allow, such as `'page' => '2'`.
 - `query()` also throws an `InvalidArgumentException` for an array for another key, also for an empty array, such as `'barcode' => []`. For a list of shipment IDs, use `findMany()`.
 
 ## Labels
@@ -296,6 +296,31 @@ $principal = $service->getPrincipal();
 `isValid()` returns `false` only for a 401. Another error, such as a network error, says nothing about the key, so `isValid()` throws it.
 
 Use this in a settings screen, so a merchant learns that a key is wrong before the first shipment fails.
+
+## Read the account and the shop
+
+`getAccounts()` of the generated Core API client reads the account and the shop of an API key. Use it, for example, to show the name of the shop in a settings screen:
+
+```php
+use MyParcelNL\Sdk\Services\CoreApi\CoreApiFactory;
+
+$account = CoreApiFactory::make('your-api-key')->getAccounts()->data->accounts[0];
+$shop    = $account->shops[0];
+
+echo $shop->id . ' ' . $shop->name;
+```
+
+An API key belongs to one shop. `shops` therefore holds only that shop, also when the account has more shops. Do not use `getShops()` for this: the API answers with a 401 when the account has more than one shop.
+
+The account is the generated `AccountDefsAccount`, and the shop is an `AccountDefsShop`. Read their public properties, such as `$account->generalSettings`, `$shop->billing` and `$shop->return`. A flag in `$account->generalSettings` holds `RefTypesIntBoolean::True` or `RefTypesIntBoolean::False`. A property that the API did not send is not set, so read it with `??`:
+
+```php
+use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefTypesIntBoolean;
+
+$isOrderMode = RefTypesIntBoolean::True === ($account->generalSettings->orderMode ?? null);
+```
+
+For an error response, the client throws the exceptions in [Handle errors](#handle-errors).
 
 ## Carrier capabilities
 
@@ -484,13 +509,13 @@ To handle one case separately, catch its exception before `ApiException`. The cl
 
 ### Send extra headers
 
-`ShipmentApiFactory::make()` builds the generated client that the services send their requests with. Its fourth argument holds headers to send on every request, such as `x-dmp-*` API feature flags, and its fifth argument takes your own Symfony `HttpClientInterface`. Pass the client to a service as its second constructor argument:
+`CoreApiFactory::make()` builds the generated client that the services send their requests with. Its fourth argument holds headers to send on every request, such as `x-dmp-*` API feature flags, and its fifth argument takes your own Symfony `HttpClientInterface`. Pass the client to a service as its second constructor argument:
 
 ```php
-use MyParcelNL\Sdk\Services\CoreApi\ShipmentApiFactory;
+use MyParcelNL\Sdk\Services\CoreApi\CoreApiFactory;
 use MyParcelNL\Sdk\Services\Shipment\ShipmentCreateService;
 
-$api = ShipmentApiFactory::make('your-api-key', null, null, ['x-dmp-example' => 'true']);
+$api = CoreApiFactory::make('your-api-key', null, null, ['x-dmp-example' => 'true']);
 
 $service = new ShipmentCreateService('your-api-key', $api);
 ```
@@ -503,7 +528,7 @@ A client that you pass keeps its own User-Agent: `setUserAgent()` and `setUserAg
 
 ### Test your integration
 
-Most services take the Jane client as their second constructor argument. In your own tests, build that client with a Symfony `MockHttpClient` as the fifth argument of `ShipmentApiFactory::make()`, so no test reaches the real API and the mock sees the request that goes out. For `ApiKeyService`, build the client with `IamApiFactory::make()`, which takes the same arguments.
+Most services take the Jane client as their second constructor argument. In your own tests, build that client with a Symfony `MockHttpClient` as the fifth argument of `CoreApiFactory::make()`, so no test reaches the real API and the mock sees the request that goes out. For `ApiKeyService`, build the client with `IamApiFactory::make()`, which takes the same arguments.
 
 | Class | Constructor arguments after the API key |
 | --- | --- |
