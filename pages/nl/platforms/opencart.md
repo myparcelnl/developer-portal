@@ -8,7 +8,7 @@ De MyParcel-extensie verbindt je OpenCart 4-shop met MyParcel. Klanten kiezen in
 :::
 
 ::: warning Pre-release
-De OpenCart 4-extensie is momenteel pre-release (versie `1.0.0-beta.10`) en de 1.0-lancering wordt voorbereid. Deze vereist **OpenCart 4.1.0.3 of nieuwer** en **PHP 8.2 of nieuwer**. Schermen en veldnamen kunnen tussen releases nog wijzigen.
+De OpenCart 4-extensie is momenteel pre-release (versie `1.0.0-beta.10`) en de 1.0-lancering wordt voorbereid. Deze vereist **OpenCart 4.1.0.3 of nieuwer** en **PHP 8.3 of nieuwer**. Schermen en veldnamen kunnen tussen releases nog wijzigen.
 :::
 
 ::: tip Nog op OpenCart 3?
