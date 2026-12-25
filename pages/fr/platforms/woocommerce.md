@@ -548,6 +548,54 @@ Ce qui se passe avec l'adresse que vous renvoyez :
 
 Ce filtre est disponible dans les versions du plugin publiées après la 6.10.3.
 
+### Modifier les delivery options quand une commande est passée
+Le filtre `mpwc_checkout_place_order_delivery_options` vous permet de modifier les delivery options d'une nouvelle commande avant que le plugin les enregistre dans la commande. Le filtre s'exécute quand le client passe la commande, dans le checkout classique et dans le bloc Checkout de WooCommerce. Quand un paiement échoue et que le client passe la commande à nouveau, le filtre s'exécute à nouveau pour la même commande. Renvoyez le même résultat pour les mêmes données, n'enregistrez pas de données et n'envoyez pas de requêtes depuis le filtre.
+
+Un type de colis que vous modifiez sur la page détail de commande reste en place. Il y a une exception : quand un callback de `mpwc_checkout_order_delivery_options` définit `packageType`, cette valeur remplace le type de colis enregistré chaque fois que le plugin lit la commande.
+
+Cet exemple donne le type de colis `mailbox` à chaque commande avec la méthode d'expédition `flat_rate`, sauf si le client a choisi un point relais :
+
+```php
+add_filter('mpwc_checkout_place_order_delivery_options', function (array $deliveryOptions, WC_Order $order) {
+    if ('pickup' === ($deliveryOptions['deliveryType'] ?? null)) {
+        return $deliveryOptions;
+    }
+
+    foreach ($order->get_shipping_methods() as $shippingLine) {
+        if ('flat_rate' === $shippingLine->get_method_id()) {
+            $deliveryOptions['packageType'] = 'mailbox';
+        }
+    }
+
+    return $deliveryOptions;
+}, 10, 2);
+```
+
+Le filtre reçoit ces arguments. Enregistrez le filtre avec `2` arguments acceptés, sinon votre callback ne reçoit pas `$order` :
+
+| Argument | Ce qu'il contient |
+| --- | --- |
+| `$deliveryOptions` | Les delivery options envoyées par le checkout, sous forme d'array. Il contient ce que le widget delivery options renvoie dans l'`event.detail` de `myparcel_updated_delivery_options`, voir [Delivery Options](delivery-options.md). L'array est vide quand le checkout n'a envoyé aucune delivery option, par exemple parce que le checkout ne les affiche pas. |
+| `$order` | Le `WC_Order` que le client passe. |
+
+Renvoyez l'array avec vos modifications. Quelques-unes de ses clés :
+
+| Clé | Ce qu'elle contient |
+| --- | --- |
+| `packageType` | Le type de colis de la commande. Donnez-lui l'un de ces noms : `package`, `mailbox`, `letter`, `digital_stamp`, `package_small`, `pallet` ou `envelope`. La liste vient de [`ApiMapperService` dans le PHP SDK v11 ↗](https://github.com/myparcelnl/sdk/blob/main/src/Services/Mapping/ApiMapperService.php). Les noms sont sensibles à la casse : le plugin ne connaît pas `MAILBOX`. Quand le plugin ne connaît pas le nom, la commande reçoit le type de colis `package`. |
+| `deliveryType` | `pickup` quand le client a choisi un point relais. Tous les types de colis ne peuvent pas aller à un point relais. Vérifiez cette clé avant de modifier `packageType`, comme le fait l'exemple. |
+| `carrier` | Un nom en minuscules, comme `postnl`. |
+
+Ce que le plugin fait avec les delivery options que vous renvoyez :
+
+- **Array vide :** quand vous renvoyez un array vide, le plugin n'enregistre pas les delivery options du checkout dans la commande. La commande a alors les delivery options par défaut, comme le type de colis `package`.
+- **Aucun array renvoyé :** quand votre filtre ne renvoie pas d'array, le plugin enregistre les delivery options sans vos modifications et enregistre un avertissement dans les logs.
+- **Export :** tous les transporteurs ne peuvent pas envoyer tous les types de colis. Quand vous exportez la commande, le plugin vérifie le type de colis par rapport au transporteur, à la destination et au poids. Quand le type de colis ne convient pas, le plugin utilise un autre type de colis du transporteur qui convient, ou `package` quand aucun type de colis ne convient. Le plugin n'affiche alors aucun message.
+- **Checkout :** le filtre ne change pas ce que le checkout affiche. Pour masquer les delivery options, utilisez `mpwc_checkout_show_delivery_options`.
+- **Total de la commande :** le filtre ne change pas le total de la commande. Le prix des delivery options dans le total de la commande reste celui que le checkout a calculé.
+
+Ce filtre est disponible dans les versions du plugin publiées après la 6.14.2.
+
 ### Tous les filtres
 
 | Filtre | Ce qu'il modifie | Valeur par défaut | Arguments supplémentaires |
@@ -556,6 +604,7 @@ Ce filtre est disponible dans les versions du plugin publiées après la 6.10.3.
 | `mpwc_checkout_show_delivery_options` | Si le checkout affiche les delivery options. Le filtre s'exécute uniquement quand *Afficher les options de livraison* est activé. | `true` quand le panier contient un produit qui n'est ni virtuel ni en rupture de stock. Avec *Afficher les options de livraison pour les commandes en attente* activé, un produit en rupture de stock compte aussi. | aucun |
 | `mpwc_checkout_delivery_options_position` | Le hook WooCommerce où le checkout classique affiche les delivery options. | Le réglage *Position dans la commande* | aucun |
 | `mpwc_checkout_order_delivery_options` | Les delivery options d'une commande, quand le plugin lit la commande. | Les delivery options enregistrées de la commande | `$order` (`WC_Order`) |
+| `mpwc_checkout_place_order_delivery_options` | Les delivery options d'une nouvelle commande, avant que le plugin les enregistre. Voir [Modifier les delivery options quand une commande est passée](#modifier-les-delivery-options-quand-une-commande-est-passe). | Les delivery options envoyées par le checkout | `$order` (`WC_Order`) |
 | `mpwc_checkout_separate_address_fields_priority` | La priorité avec laquelle le plugin ajoute les champs rue, numéro de maison et complément au checkout classique. | `10` | aucun |
 | `mpwc_checkout_tax_fields_priority` | La priorité avec laquelle le plugin ajoute les champs de numéro EORI et de TVA au checkout classique. | `10` | aucun |
 | `mpwc_checkout_field_street_class` | Les classes CSS du champ rue. | `['form-row-third', 'first']` | aucun |
