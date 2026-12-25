@@ -594,7 +594,7 @@ What the plugin does with the delivery options you return:
 - **Checkout:** the filter does not change what the checkout shows. To hide the delivery options, use `mpwc_checkout_show_delivery_options`.
 - **Order total:** the filter does not change the order total. The price of the delivery options in the order total stays as the checkout calculated it.
 
-This filter is available in plugin versions released after 6.13.4.
+This filter is available in plugin versions released after 6.14.2.
 
 ### All filters
 

@@ -594,7 +594,7 @@ Cosa fa il plugin con le delivery options che restituisci:
 - **Checkout:** il filter non cambia ciò che il checkout mostra. Per nascondere le delivery options, usa `mpwc_checkout_show_delivery_options`.
 - **Totale dell'ordine:** il filter non cambia il totale dell'ordine. Il prezzo delle delivery options nel totale dell'ordine resta quello calcolato dal checkout.
 
-Questo filter è disponibile nelle versioni del plugin rilasciate dopo la 6.13.4.
+Questo filter è disponibile nelle versioni del plugin rilasciate dopo la 6.14.2.
 
 ### Tutti i filter
 
