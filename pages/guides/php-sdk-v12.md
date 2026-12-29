@@ -184,6 +184,41 @@ The second argument of `setPdfOfLabels()` and `setLinkOfLabels()` sets both the 
 | An array of positions | A4, on exactly those positions |
 | Anything else, such as `false` | A6 |
 
+### Labels of many shipments
+
+For more than 25 shipments, let the API prepare the PDF in the background. This takes between 3 seconds and 3 minutes, depending on the number of labels.
+
+`setLinkOfLabels()` returns a link right away, and `getPdfByHash()` of the generated Core API client returns the content of the PDF as a string when it is ready. The hash is the last part of the link:
+
+```php
+use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetPdfByHashNotFoundException;
+use MyParcelNL\Sdk\Services\CoreApi\CoreApiFactory;
+use MyParcelNL\Sdk\Services\Labels\ShipmentLabelsService;
+
+$link   = (new ShipmentLabelsService('your-api-key'))->setLinkOfLabels($shipmentIds);
+$hash   = basename($link);
+$client = CoreApiFactory::make('your-api-key');
+$pdf    = null;
+
+// Try 36 times, with 5 seconds between the tries: about 3 minutes
+for ($attempt = 1; null === $pdf && $attempt <= 36; $attempt++) {
+    try {
+        $pdf = $client->getPdfByHash(hash: $hash);
+    } catch (GetPdfByHashNotFoundException) {
+        // The PDF is not ready yet
+        sleep(5);
+    }
+}
+
+if (null !== $pdf) {
+    file_put_contents('/path/to/labels.pdf', $pdf);
+}
+```
+
+Run this in a background job, not while a page loads. When `$pdf` is still `null` after the last try, you can try the same hash again later. When the PDF is ready, you can download it for one hour.
+
+When the preparation fails, `getPdfByHash()` throws a `GetPdfByHashInternalServerErrorException`, and the `error` field of the JSON response has the reason. Correct the problem and call `setLinkOfLabels()` again. The API does not report every failure: after some failures, `getPdfByHash()` keeps throwing the `GetPdfByHashNotFoundException`. Always limit how long you wait, as the example does. For the other errors, see [Handle errors](#handle-errors).
+
 ## Printer groups
 
 `ShipmentPrintService` creates the shipments you pass and sends their labels straight to a printer group, without a PDF in between. It does not print shipments that already exist.
