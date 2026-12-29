@@ -195,16 +195,29 @@ $mapping = (new ShipmentPrintService('your-api-key'))->print([$shipment], 'your-
 // [shipmentId => referenceIdentifier, ...]
 ```
 
-The account needs a working printer group before this call succeeds. Set it up through the [Printing API](../api/printing.md):
-
-1. Create a printer group with [`POST /create-printer-group`](../api/printing.md#post-create-printer-group).
-2. Make the printers known with [`POST /sync-printers`](../api/printing.md#post-sync-printers), then add one to the group with [`POST /assign-printer-to-group`](../api/printing.md#post-assign-printer-to-group).
-3. Give the shop access to the group with [`POST /allow-shops-access-to-printer-group`](../api/printing.md#post-allow-shops-access-to-printer-group).
-4. Turn on direct printing with [`POST /enable-direct-printing`](../api/printing.md#post-enable-direct-printing).
+The account needs a working printer group before this call succeeds. Set it up in the Backoffice.
 
 The account also needs a subscription with direct printing. Without it, the API answers with a 406 and `print()` throws a `PostShipmentsClientErrorException`.
 
-The SDK has no public service to list printer groups. Read the ID of the group from [`GET /printer-groups`](../api/printing.md#get-printer-groups).
+### List printer groups
+
+`PrintingApiFactory::make()` returns a client for the [Printing API](../api/printing.md). Use `getPrinterGroups()` to read the ID of a printer group, for example to let a merchant choose one in a settings screen. It returns every printer group that the API key has access to:
+
+```php
+use MyParcelNL\Sdk\Services\PrintingApi\PrintingApiFactory;
+
+$client = PrintingApiFactory::make('your-api-key');
+
+foreach ($client->getPrinterGroups()->results as $printerGroup) {
+    echo $printerGroup->id . ' ' . $printerGroup->name;
+}
+```
+
+`make()` also takes the host, the user agent, extra headers, and your own Symfony `HttpClientInterface`. All arguments are optional.
+
+For an error response, `getPrinterGroups()` throws an exception that implements `MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Exception\ApiException`. An API key that is not valid gives an `UnauthorizedException`. When the API does not answer, it throws a Symfony `TransportExceptionInterface`.
+
+With an API key, the Printing API accepts only this call. The calls that set up printer groups are only available in the Backoffice.
 
 ## Track and trace
 
