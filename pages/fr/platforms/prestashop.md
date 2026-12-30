@@ -182,7 +182,7 @@ Le premier onglet, c'est ici que vous définissez comment les commandes circulen
 - **Mode commande**, Activé : commande complète (données client, lignes de produits, notes) vers MyParcel. Désactivé : uniquement un label. *Recommandé activé*, à condition que *Importer les informations de commande* soit également activé dans votre compte MyParcel.
 - **Envois en concept**, Activé : l'envoi reste en concept dans MyParcel, vous pouvez encore le modifier. Désactivé : enregistré directement chez le transporteur. *Activé pendant la configuration, désactivé une fois que tout tourne de façon stable.*
 - **Traitement automatique**, Quel statut de commande PrestaShop déclenche un export ? *Aucun* / *En attente de paiement* / *En cours de traitement* / *Expédié*. Commencez par *Aucun*.
-- **Envoyer un e-mail de retour**, Le client reçoit automatiquement un lien de retour.
+- **Envoyer un e-mail de retour**, Lorsque vous créez une étiquette de retour, MyParcel l'envoie au client par e-mail.
 - **Enregistrer l'adresse du client dans le carnet d'adresses**, Les adresses arrivent dans votre carnet d'adresses MyParcel.
 - **Partager les informations du client**, E-mail + numéro de téléphone vers MyParcel. Nécessaire pour l'e-mail Track & Trace depuis MyParcel et pour les envois internationaux. *Recommandé activé.*
 
@@ -403,7 +403,7 @@ Avec *Traitement automatique* sur *En cours de traitement* et *Envois en concept
 
 ### Retours
 - **Activer le retour direct** ([§9](#9-rglages-transporteurs)) ou la [surcharge produit](#10-rglages-produit) → label de retour automatique avec chaque envoi.
-- **Envoyer un e-mail de retour** ([§5](#5-rglages-commandes)) → le client peut demander lui-même un label de retour.
+- **Envoyer un e-mail de retour** ([§5](#5-rglages-commandes)) → lorsque vous créez une étiquette de retour, MyParcel l'envoie au client par e-mail.
 
 ## 14 · Quelque chose ne fonctionne pas, diagnostic
 Quelque chose ne se comporte pas comme prévu ? Parcourez ce tableau de haut en bas, trois problèmes sur quatre sont résolus en 5 minutes.

@@ -182,7 +182,7 @@ De eerste tab: hier bepaal je hoe orders door je shop stromen.
 - **Ordermodus**. Aan: volledige order (klantdata, productregels, notities) naar MyParcel. Uit: alleen een label. *Aanbevolen aan*, mits *Orderinformatie importeren* in je MyParcel-account ook aan staat.
 - **Concept zendingen**. Aan: zending blijft concept in MyParcel, je kunt nog wijzigen. Uit: direct aanmelden bij vervoerder. *Aan tijdens setup, uit als alles stabiel draait.*
 - **Automatisch verwerken**: Welke PrestaShop-orderstatus triggert export? *Geen* / *Wachtend op betaling* / *In behandeling* / *Verzonden*. Begin met *Geen*.
-- **Stuur retour e-mail**: Klant krijgt automatisch een retour-link.
+- **Stuur retour e-mail**: Als je een retourlabel aanmaakt, stuurt MyParcel het per e-mail naar de klant.
 - **Klantadres opslaan in adresboek**: Adressen belanden in je MyParcel-adresboek.
 - **Deel klantinformatie**: E-mail + telefoonnummer naar MyParcel. Nodig voor track & trace-mail vanaf MyParcel én voor internationale zendingen. *Aanbevolen aan.*
 
@@ -403,7 +403,7 @@ Met *Automatisch verwerken* op *In behandeling* en *Concept zendingen* uit, word
 
 ### Retouren
 - **Activeer direct retour** ([§9](#9-settings-vervoerders)) of de [product-override](#10-productinstellingen) → automatisch retourlabel bij elke zending.
-- **Stuur retour e-mail** ([§5](#5-settings-bestellingen)) → klant kan zelfstandig een retourlabel opvragen.
+- **Stuur retour e-mail** ([§5](#5-settings-bestellingen)) → als je een retourlabel aanmaakt, stuurt MyParcel het per e-mail naar de klant.
 
 ## 14 · Iets werkt niet: diagnose
 Werkt iets niet zoals verwacht? Loop deze tabel van boven naar onder door: drie op de vier issues zijn binnen 5 minuten opgelost.

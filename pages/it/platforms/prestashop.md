@@ -182,7 +182,7 @@ Il primo tab: qui decidi come gli ordini fluiscono attraverso il tuo shop.
 - **Modalità ordine**. On: ordine completo (dati cliente, righe prodotto, note) a MyParcel. Off: solo un'etichetta. *Consigliato on*, a patto che *Importa informazioni ordine* nel tuo account MyParcel sia attivo.
 - **Spedizioni concept**. On: la spedizione resta concept in MyParcel, puoi ancora modificare. Off: registrazione diretta presso il vettore. *On durante il setup, off quando tutto gira stabile.*
 - **Elaborazione automatica**: Quale stato ordine PrestaShop attiva l'esportazione? *Nessuno* / *In attesa di pagamento* / *In elaborazione* / *Spedito*. Inizia con *Nessuno*.
-- **Invia email di reso**: Il cliente riceve automaticamente un link di reso.
+- **Invia email di reso**: Quando crei un'etichetta di reso, MyParcel la invia al cliente via email.
 - **Salva indirizzo cliente nella rubrica**: Gli indirizzi finiscono nella tua rubrica MyParcel.
 - **Condividi informazioni cliente**: Email + numero di telefono a MyParcel. Necessario per email Track & Trace da MyParcel e per spedizioni internazionali. *Consigliato on.*
 
@@ -403,7 +403,7 @@ Con *Elaborazione automatica* su *In elaborazione* e *Spedizioni concept* off, o
 
 ### Resi
 - **Attiva ritorno diretto** ([§9](#9-impostazioni-vettori)) o l'[override prodotto](#10-impostazioni-prodotto) → etichetta di reso automatica con ogni spedizione.
-- **Invia email di reso** ([§5](#5-impostazioni-ordini)) → il cliente può richiedere autonomamente un'etichetta di reso.
+- **Invia email di reso** ([§5](#5-impostazioni-ordini)) → quando crei un'etichetta di reso, MyParcel la invia al cliente via email.
 
 ## 14 · Qualcosa non funziona: diagnostica
 Qualcosa non funziona come previsto? Scorri questa tabella dall'alto in basso: tre problemi su quattro si risolvono entro 5 minuti.

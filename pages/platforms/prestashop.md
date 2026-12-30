@@ -182,7 +182,7 @@ The first tab: this is where you set how orders flow through your shop.
 - **Order mode**. On: full order (customer data, line items, notes) to MyParcel. Off: only a label. *Recommended on*, provided *Import order information* is also on in your MyParcel account.
 - **Concept shipments**. On: shipment stays as concept in MyParcel, you can still adjust. Off: registered with the carrier directly. *On during setup, off once everything runs steadily.*
 - **Auto-process**: Which PrestaShop order status triggers an export? *None* / *Pending payment* / *Processing* / *Shipped*. Start with *None*.
-- **Send return email**: The customer automatically receives a return link.
+- **Send return email**: When you create a return label, MyParcel sends it to the customer by email.
 - **Save customer address to address book**: Addresses end up in your MyParcel address book.
 - **Share customer information**: Email + phone number to MyParcel. Required for Track & Trace email from MyParcel and for international shipments. *Recommended on.*
 
@@ -403,7 +403,7 @@ With *Auto-process* on *Processing* and *Concept shipments* off, every paid orde
 
 ### Returns
 - **Enable direct return** ([§9](#9-settings-carriers)) or the [product override](#10-product-settings) → automatic return label with every shipment.
-- **Send return email** ([§5](#5-settings-orders)) → customer can request a return label themselves.
+- **Send return email** ([§5](#5-settings-orders)) → when you create a return label, MyParcel sends it to the customer by email.
 
 ## 14 · Something's not working: diagnostics
 Something not behaving as expected? Run through this table top to bottom: three out of four issues are fixed within 5 minutes.
