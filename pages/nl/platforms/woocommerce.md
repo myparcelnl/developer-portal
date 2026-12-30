@@ -202,7 +202,7 @@ De eerste en belangrijkste tab: hier bepaal je hoe orders door je shop stromen.
 - **Ordermodus**. Aan: volledige order (klantdata, productregels, notities) naar MyParcel. Uit: alleen een label. *Aanbevolen aan*, mits *Orderinformatie importeren* in MyParcel ook aan staat.
 - **Concept zendingen**. Aan: zending blijft concept in MyParcel. Uit: direct aanmelden bij vervoerder. *Aan tijdens setup, uit als alles draait.*
 - **Automatisch verwerken**: Welke WooCommerce-status triggert automatische export? *Geen* / *Wachtend op betaling* / *In behandeling* / *Afgerond*. Begin met *Geen*.
-- **Stuur retour e-mail**: Klant krijgt automatisch een retour-link. *Aanbevolen voor mode/schoenen.*
+- **Stuur retour e-mail**: Als je een retourlabel aanmaakt, stuurt MyParcel het per e-mail naar de klant. *Aanbevolen voor mode/schoenen.*
 - **Klantadres opslaan in adresboek**: Adressen belanden in je MyParcel-adresboek.
 - **Deel klantinformatie**: E-mail + telefoon naar MyParcel. Nodig voor track & trace-mail én verplicht voor internationaal. *Aanbevolen aan.*
 
@@ -463,7 +463,7 @@ Je wordt pas belast wanneer een zending daadwerkelijk aan de vervoerder wordt ov
 ### Retouren
 Drie manieren, van meest naar minst geautomatiseerd:
 
-1. **Automatische retour-mail**: *Bestellingen → Algemeen → Stuur retour e-mail* aan. Bij elke export ontvangt klant een retour-link.
+1. **Retourlabel per e-mail**: zet *Bestellingen → Algemeen → Stuur retour e-mail* aan. Als je een retourlabel aanmaakt, stuurt MyParcel het per e-mail naar de klant.
 2. **Handmatig retour-label**: in de MyParcel-box op de order, kies *Retour genereren*. Stuur het label zelf naar de klant.
 3. **Retour-portaal**: zet in je MyParcel-backoffice aan. Klant gaat naar een URL, vult ordernummer in, krijgt meteen een label.
 

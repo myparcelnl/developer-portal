@@ -202,7 +202,7 @@ The first and most important tab: this is where you set how orders flow through 
 - **Order mode**. On: full order (customer data, line items, notes) to MyParcel. Off: only a label. *Recommended on*, provided *Import order information* is also on in MyParcel.
 - **Concept shipments**. On: shipment stays as concept in MyParcel. Off: registered with the carrier directly. *On during setup, off once everything runs.*
 - **Auto-process**: Which WooCommerce status triggers an automatic export? *None* / *Pending payment* / *Processing* / *Completed*. Start with *None*.
-- **Send return email**: The customer automatically receives a return link. *Recommended for fashion/shoes.*
+- **Send return email**: When you create a return label, MyParcel sends it to the customer by email. *Recommended for fashion/shoes.*
 - **Save customer address to address book**: Addresses end up in your MyParcel address book.
 - **Share customer information**: Email + phone to MyParcel. Required for Track & Trace email and mandatory for international. *Recommended on.*
 
@@ -463,7 +463,7 @@ You're only billed once a shipment is actually handed over to the carrier. Digit
 ### Returns
 Three ways, from most to least automated:
 
-1. **Automatic return email**: *Orders → General → Send return email* on. With every export the customer receives a return link.
+1. **Return label by email**: turn on *Orders → General → Send return email*. When you create a return label, MyParcel sends it to the customer by email.
 2. **Manual return label**: in the MyParcel box on the order, choose *Generate return*. Send the label to the customer yourself.
 3. **Return portal**: enable in your MyParcel backoffice. The customer goes to a URL, enters the order number, and gets a label instantly.
 

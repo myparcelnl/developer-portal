@@ -202,7 +202,7 @@ La prima e più importante tab: qui decidi come gli ordini fluiscono attraverso 
 - **Modalità ordine**. On: ordine completo (dati cliente, righe prodotto, note) a MyParcel. Off: solo un'etichetta. *Consigliato on*, a patto che *Importa informazioni ordine* in MyParcel sia attivo.
 - **Spedizioni concept**. On: la spedizione resta concept in MyParcel. Off: registrazione diretta presso il vettore. *On durante il setup, off quando tutto gira.*
 - **Elaborazione automatica**: Quale stato WooCommerce attiva l'esportazione automatica? *Nessuno* / *In attesa di pagamento* / *In elaborazione* / *Completato*. Inizia con *Nessuno*.
-- **Invia email di reso**: Il cliente riceve automaticamente un link di reso. *Consigliato per moda/scarpe.*
+- **Invia email di reso**: Quando crei un'etichetta di reso, MyParcel la invia al cliente via email. *Consigliato per moda/scarpe.*
 - **Salva indirizzo cliente nella rubrica**: Gli indirizzi finiscono nella tua rubrica MyParcel.
 - **Condividi informazioni cliente**: Email + telefono a MyParcel. Necessario per email Track & Trace e obbligatorio per internazionale. *Consigliato on.*
 
@@ -463,7 +463,7 @@ Vieni addebitato solo quando una spedizione viene effettivamente consegnata al v
 ### Resi
 Tre modi, dal più al meno automatizzato:
 
-1. **Email di reso automatica**: *Ordini → Generale → Invia email di reso* on. A ogni esportazione il cliente riceve un link di reso.
+1. **Etichetta di reso via email**: attiva *Ordini → Generale → Invia email di reso*. Quando crei un'etichetta di reso, MyParcel la invia al cliente via email.
 2. **Etichetta di reso manuale**: nel box MyParcel sull'ordine, scegli *Genera reso*. Invia l'etichetta tu al cliente.
 3. **Portale resi**: attiva nel tuo backoffice MyParcel. Il cliente va a un URL, inserisce il numero ordine, riceve subito un'etichetta.
 

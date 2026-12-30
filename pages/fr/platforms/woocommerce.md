@@ -202,7 +202,7 @@ Le premier et le plus important onglet, c'est ici que vous définissez comment l
 - **Mode commande**, Activé : commande complète (données client, lignes de produits, notes) vers MyParcel. Désactivé : uniquement une étiquette. *Recommandé activé*, à condition que *Importer les informations de commande* soit également activé dans MyParcel.
 - **Envois en concept**, Activé : l'envoi reste en concept dans MyParcel. Désactivé : enregistré directement auprès du transporteur. *Activé pendant la configuration, désactivé une fois que tout fonctionne.*
 - **Traitement automatique**, Quel statut WooCommerce déclenche un export automatique ? *Aucun* / *En attente de paiement* / *En cours* / *Terminée*. Commencez par *Aucun*.
-- **Envoyer un e-mail de retour**, Le client reçoit automatiquement un lien de retour. *Recommandé pour la mode/les chaussures.*
+- **Envoyer un e-mail de retour**, Lorsque vous créez une étiquette de retour, MyParcel l'envoie au client par e-mail. *Recommandé pour la mode/les chaussures.*
 - **Enregistrer l'adresse client dans le carnet d'adresses**, Les adresses arrivent dans votre carnet d'adresses MyParcel.
 - **Partager les informations client**, E-mail + téléphone vers MyParcel. Nécessaire pour l'e-mail Track & Trace et obligatoire pour l'international. *Recommandé activé.*
 
@@ -463,7 +463,7 @@ Vous n'êtes facturé qu'une fois qu'un envoi est réellement remis au transport
 ### Retours
 Trois façons, de la plus à la moins automatisée :
 
-1. **E-mail de retour automatique**, *Commandes → Général → Envoyer un e-mail de retour* activé. À chaque export, le client reçoit un lien de retour.
+1. **Étiquette de retour par e-mail**, activez *Commandes → Général → Envoyer un e-mail de retour*. Lorsque vous créez une étiquette de retour, MyParcel l'envoie au client par e-mail.
 2. **Étiquette de retour manuelle**, dans le bloc MyParcel de la commande, choisissez *Générer un retour*. Envoyez vous-même l'étiquette au client.
 3. **Portail de retour**, activez-le dans votre backoffice MyParcel. Le client se rend sur une URL, saisit le numéro de commande et obtient une étiquette instantanément.
 
