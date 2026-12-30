@@ -56,17 +56,23 @@ La version 6 reçoit les dernières fonctionnalités. La version 5 ne reçoit pl
 
 PrestaShop ne prend pas officiellement en charge PHP 8.3 sur PrestaShop 8.2. Le plugin fonctionne avec cette combinaison, mais d'autres modules peuvent cesser de fonctionner, et nous ne pouvons pas résoudre chaque problème. Testez d'abord votre boutique avec PHP 8.3.
 
-Vous passez de la version 5 à la version 6 ? Passez d'abord votre boutique à PHP 8.3 ou supérieur, puis chargez la version 6. Vous utilisez une version de PrestaShop inférieure à 8.2 ? Restez sur la version 5.
+Vous passez de la version 5 à la version 6 ? Assurez-vous d'abord que la version de PHP de votre hébergement est 8.3 ou supérieure, puis chargez la version 6. Vous utilisez une version de PrestaShop inférieure à 8.2 ? Restez sur la version 5.
 :::
 
 1. Téléchargez le ZIP de la version qui convient à votre boutique depuis [github.com/myparcelnl/prestashop/releases](https://github.com/myparcelnl/prestashop/releases).
 2. **Modules → Gestionnaire de modules → Charger un module** → glissez le ZIP.
 3. Attendez la fin de l'installation, recherchez `myparcel` et cliquez sur **Configurer**.
 
-::: details L'installation échoue avec « Pdk instance must be set to use facades »
-**Vérifiez d'abord votre version de PHP.** La version 6 affiche ce message si vous la chargez par-dessus la version 5 avec une version de PHP inférieure à 8.3. Passez votre boutique à PHP 8.3 ou supérieur, chargez de nouveau le plugin et activez le module dans le Gestionnaire de modules. Vos réglages et vos envois sont conservés. Avec une version de PrestaShop inférieure à 8.2, utilisez la version 5.
+::: details L'installation échoue avec « MyParcel requires PHP 8.3 or higher »
+Votre boutique utilise une version de PHP inférieure à 8.3, et la version 6 ne fonctionne pas avec celle-ci. Le message complet indique aussi la version de PHP de votre boutique.
 
-Votre version de PHP était déjà correcte ? Supprimez complètement les anciens modules MyParcel (y compris les tables de la base de données via *Gestionnaire de modules → Désinstaller*). Faites d'abord une sauvegarde de la base de données, puis videz manuellement les tables commençant par `ps_myparcelnl_` et réinstallez la [version qui convient à votre boutique](https://github.com/myparcelnl/prestashop/releases).
+Vous avez chargé la version 6 par-dessus la version 5 ? Le plugin est alors désactivé, et aucune de ses fonctions n'est disponible tant que vous ne le réactivez pas. Assurez-vous que la version de PHP de votre hébergement est 8.3 ou supérieure, chargez de nouveau la version 6 et activez le module dans le Gestionnaire de modules. Vos réglages et vos envois sont conservés.
+
+Vous ne pouvez pas changer de version de PHP, ou vous utilisez une version de PrestaShop inférieure à 8.2 ? Chargez de nouveau la version 5 et activez le module.
+:::
+
+::: details L'installation échoue avec « Pdk instance must be set to use facades »
+Supprimez complètement les anciens modules MyParcel (y compris les tables de la base de données via *Gestionnaire de modules → Désinstaller*). Faites d'abord une sauvegarde de la base de données, puis videz manuellement les tables commençant par `ps_myparcelnl_` et réinstallez la [version qui convient à votre boutique](https://github.com/myparcelnl/prestashop/releases).
 :::
 
 ## Canal de vente via le MyParcel Backoffice
@@ -412,8 +418,8 @@ Quelque chose ne se comporte pas comme prévu ? Parcourez ce tableau de haut en 
 | --- | --- |
 | **Checkout : « Aucun transporteur disponible »** | Les transporteurs PrestaShop sont-ils liés à une zone d'expédition avec des prix pour l'adresse de livraison ? Allez dans *Expédition → Transporteurs*. Ce n'est qu'ensuite que les options de livraison MyParcel apparaissent. |
 | **Aucune option de livraison visible** | (1) [§8](#8-rglages-checkout) : *Afficher les options de livraison* activé ? (2) [§9](#9-rglages-transporteurs) : au moins un transporteur avec *Activer les options de livraison* activé ? |
-| **L'installation échoue : *« The module is invalid and cannot be loaded »*** | Vérifiez votre version de PHP. La version 6 nécessite PHP 8.3 ou supérieur, voir [§2](#2-installer-le-plugin). |
-| **L'installation échoue : *« Pdk instance must be set to use facades »*** | Vérifiez votre version de PHP : la version 6 nécessite PHP 8.3 ou supérieur. [§2](#2-installer-le-plugin) décrit la marche à suivre et comment conserver vos données. |
+| **L'installation échoue : *« MyParcel requires PHP 8.3 or higher »*** | Assurez-vous que la version de PHP de votre hébergement est 8.3 ou supérieure, ou utilisez la version 5. Voir [§2](#2-installer-le-plugin). |
+| **L'installation échoue, *« Pdk instance must be set to use facades »*** | Supprimez complètement les anciens modules MyParcel (y compris les tables de la base de données `ps_myparcelnl_*`) et réinstallez la [dernière release](https://github.com/myparcelnl/prestashop/releases/latest). |
 | **Erreur de province : *« state must be at most 2 characters »*** | Le pack de langue NL crée les provinces sous la forme `NL-LI` (4 caractères). Dans *International → Localisation → Provinces*, changez les codes iso en 2 caractères. Voir [issue #509](https://github.com/myparcelnl/prestashop/issues/509). |
 | **« Invalid API key » alors que la connexion fonctionne** | Fermez complètement la config du plugin et rouvrez-la. Si le problème persiste : copiez à nouveau la clé depuis *backoffice.myparcel.nl → Paramètres de la boutique → Intégration*. |
 | **Les réglages PostNL ne sont pas enregistrés** | Cliquez sur **Enregistrer** en bas de chaque onglet avant de changer. Sinon, vérifiez les *Options de débogage* pour les messages d'erreur. |
